@@ -20,7 +20,8 @@
         "namespace": "Inventoros\\Plugins\\ShipStation",
         "table_prefix": "plg_shipstation_",
         "permission_prefix": "shipstation.",
-        "route_prefix": "shipstation",
+        "route_name_prefix": "plg.shipstation.",
+        "uri_prefix": "p/shipstation",
         "depends": [],
         "integrates_with": [],
         "kit_version": "1.1.0"

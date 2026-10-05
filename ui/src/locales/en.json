@@ -2,6 +2,16 @@
     "menu": {
         "shipstation": "ShipStation"
     },
+    "permissions": {
+        "view": {
+            "label": "View ShipStation sync",
+            "description": "See ShipStation connections, sync health, mappings, history and errors"
+        },
+        "manage": {
+            "label": "Manage ShipStation sync",
+            "description": "Connect ShipStation accounts, change sync settings and mappings, push orders, start syncs and retry failed work"
+        }
+    },
     "nav": {
         "overview": "Accounts",
         "mappings": "Mappings",

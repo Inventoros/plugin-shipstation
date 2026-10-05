@@ -57,6 +57,77 @@ final class ManifestTest extends TestCase
         }
     }
 
+    public function test_every_route_is_in_the_plugin_namespace(): void
+    {
+        $ours = 0;
+
+        foreach (\Illuminate\Support\Facades\Route::getRoutes() as $route) {
+            $name = (string) $route->getName();
+            $controller = (string) ($route->getAction('controller') ?? '');
+            $isOurs = str_starts_with($name, 'plg.shipstation.') || str_starts_with($controller, 'Inventoros\\Plugins\\ShipStation\\');
+
+            if (! $isOurs) {
+                continue;
+            }
+
+            $ours++;
+            $this->assertStringStartsWith('plg.shipstation.', $name, "{$route->uri()} is named in the plugin namespace");
+            $this->assertMatchesRegularExpression('#^(p/shipstation(/|$)|api/v1/plugins/shipstation/|webhooks/plugins/shipstation/)#', $route->uri(), "{$name} sits under the plugin's URI prefixes");
+        }
+
+        $this->assertGreaterThanOrEqual(17, $ours, 'three pages, thirteen actions and the webhook inbox');
+    }
+
+    public function test_every_translation_key_the_server_names_exists_in_english(): void
+    {
+        $messages = json_decode((string) file_get_contents(dirname(__DIR__, 2).'/ui/src/locales/en.json'), true);
+        $source = (string) file_get_contents(dirname(__DIR__, 2).'/src/ShipStationPlugin.php');
+
+        preg_match_all("/'(?:label_key|title_key)' => '([^']+)'/", $source, $keys);
+        $this->assertNotEmpty($keys[1]);
+
+        foreach ($keys[1] as $key) {
+            $this->assertStringStartsWith('plugins.shipstation.', $key);
+            $relative = substr($key, strlen('plugins.shipstation.'));
+            $this->assertIsString(data_get($messages, $relative), "{$key} is missing from ui/src/locales/en.json");
+        }
+
+        foreach (['view', 'manage'] as $ability) {
+            $this->assertIsString(data_get($messages, "permissions.{$ability}.label"), "role editor label of shipstation.{$ability}");
+            $this->assertIsString(data_get($messages, "permissions.{$ability}.description"));
+        }
+    }
+
+    public function test_every_locale_has_the_same_keys_as_english(): void
+    {
+        $flatten = static function (array $tree, string $prefix = '') use (&$flatten): array {
+            $keys = [];
+            foreach ($tree as $key => $value) {
+                $keys = array_merge($keys, is_array($value) ? $flatten($value, $prefix.$key.'.') : [$prefix.$key]);
+            }
+
+            return $keys;
+        };
+
+        $root = dirname(__DIR__, 2);
+        $english = $flatten(json_decode((string) file_get_contents($root.'/ui/src/locales/en.json'), true));
+        $server = array_keys(require $root.'/lang/en/messages.php');
+        sort($english);
+        sort($server);
+
+        foreach (glob($root.'/ui/src/locales/*.json') as $file) {
+            $keys = $flatten(json_decode((string) file_get_contents($file), true, flags: JSON_THROW_ON_ERROR));
+            sort($keys);
+            $this->assertSame($english, $keys, basename($file).' has the same keys as en.json');
+        }
+
+        foreach (glob($root.'/lang/*/messages.php') as $file) {
+            $keys = array_keys(require $file);
+            sort($keys);
+            $this->assertSame($server, $keys, $file.' has the same keys as lang/en');
+        }
+    }
+
     public function test_every_table_the_plugin_creates_carries_its_prefix(): void
     {
         foreach (glob(dirname(__DIR__, 2).'/database/migrations/*.php') as $file) {

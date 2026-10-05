@@ -96,3 +96,14 @@ Ranked by the number of planned plugins blocked or materially degraded. "Blocked
 |-----|---------|--------------|-------------------|
 | G1 | pending (see the phase 1 report) | next release | `window.Inventoros.apiVersion >= 2`, `plugin.i18n` |
 | G2 | pending (see the phase 1 report) | next release | `function_exists('register_permission')` |
+| G3 | Inventoros#251 (domain hooks from the model layer, after commit, once per record per transaction; new `stock_changed`, `variant_*`, `order_deleted`, `purchase_order_updated/_deleted`) | next release | `HookRegistry::getActions()` has `stock_changed` |
+| G3 (approvals, imports) | Inventoros#252 (`approval_requested`, `approval_decided` from ApprovalService for PO / stock adjustment / transfer requests, after commit; `import_finished` from Import/Export, inline and queued). Sales orders keep `order_created` (pending) / `order_approved` / `order_rejected`. Opened by the Slack plugin; Teams reuses it | next release | `HookRegistry::getActions()` has `approval_requested` / `import_finished` |
+| G4 | not built: design in `docs/plans/2026-10-05-stock-reservations-design.md` (Inventoros#251) | - | - |
+| G6 | Inventoros#251 (customers, warehouses, stock audits, cycle counts, transfers, returns, work orders, settings hub `sections`, `actions` on product/order/PO show). Still missing: shipments, locations show, row/bulk actions | next release | slot table in the guide |
+| G7 | Inventoros#251 + inventoros.com#34 (`/api/v1/marketplace/entitlements`) | next release | `function_exists('plugin_licence')` |
+| G9 | Inventoros#251 | next release | `function_exists('register_webhook_event')` |
+| G10 | Inventoros#251 | next release | `function_exists('register_mcp_tool')` |
+| G14 | Inventoros#254 (`label_key` on menu and submenu items, `title_key` on dashboard widgets, under `plugins.{slug}.`, resolved in the browser, plain label as fallback) | next release | ignored by older cores, which show `label` |
+| G5 (partial) | Inventoros#254: route namespace `plg.{slug}.*` / `/p/{slug}/`, activation refuses colliding pages and routes, page conflict check is method-aware. Still missing: a `register_routes()` helper | next release | none needed: namespaced routes work on every core |
+| G3 (rest) | Inventoros#254: `supplier_*` from every surface; new `category_*`, `location_*`, `warehouse_*` | next release | `HookRegistry::getActions()` has `category_created` |
+| (new) audit veto | Inventoros#254: `stock_audit_completing` filter, true or a reason string | next release | `HookRegistry::getFilters()` has `stock_audit_completing` |
