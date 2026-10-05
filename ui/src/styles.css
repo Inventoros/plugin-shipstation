@@ -1,0 +1,5 @@
+/* ShipStation plugin styles: scoped to .shipstation-* classes, design tokens only. */
+.shipstation-page {
+    display: grid;
+    gap: 1.5rem;
+}
