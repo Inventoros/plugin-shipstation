@@ -275,8 +275,9 @@ final class PagesController
         $warehouses = Core::warehouses($organizationId)->whereIn('id', $ids('warehouse'))->get(['id', 'name'])->keyBy('id');
         $orders = Core::orders($organizationId)->withTrashed()->whereIn('id', $ids('order'))->get(['id', 'order_number', 'status', 'deleted_at'])->keyBy('id');
         $shipments = Core::shipments($organizationId)->whereIn('id', $ids('shipment'))->get(['id', 'order_id', 'status', 'carrier_name', 'tracking_number', 'tracking_url'])->keyBy('id');
+        $shipmentOrders = Core::orders($organizationId)->withTrashed()->whereIn('id', $shipments->pluck('order_id')->unique()->values())->pluck('order_number', 'id');
 
-        return $mappings->map(function (Mapping $m) use ($warehouses, $orders, $shipments) {
+        return $mappings->map(function (Mapping $m) use ($warehouses, $orders, $shipments, $shipmentOrders) {
             $internal = null;
 
             if ($m->internal_id !== null) {
@@ -287,7 +288,7 @@ final class PagesController
                         ? ['label' => $o->order_number, 'status' => $o->status instanceof \BackedEnum ? $o->status->value : (string) $o->status, 'url' => $o->deleted_at === null ? route('orders.show', $o->id) : null]
                         : null,
                     'shipment' => ($s = $shipments->get($m->internal_id)) !== null
-                        ? ['label' => '#'.$s->id, 'status' => $s->status instanceof \BackedEnum ? $s->status->value : (string) $s->status, 'carrier' => $s->carrier_name, 'tracking' => $s->tracking_number, 'tracking_url' => $s->tracking_url, 'url' => route('orders.show', $s->order_id)]
+                        ? ['label' => (string) ($shipmentOrders[$s->order_id] ?? '#'.$s->id), 'shipment' => $s->id, 'status' => $s->status instanceof \BackedEnum ? $s->status->value : (string) $s->status, 'carrier' => $s->carrier_name, 'tracking' => $s->tracking_number, 'tracking_url' => $s->tracking_url, 'url' => route('orders.show', $s->order_id)]
                         : null,
                     default => null,
                 };
