@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Inventoros\Plugins\Starter;
+namespace Inventoros\Plugins\ShipStation;
 
 use Illuminate\Console\Application as Artisan;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\Route;
-use Inventoros\Plugins\Starter\Console\PruneActivityCommand;
-use Inventoros\Plugins\Starter\Http\Controllers\SettingsController;
-use Inventoros\Plugins\Starter\Jobs\RecordActivity;
-use Inventoros\Plugins\Starter\Support\Permissions;
-use Inventoros\Plugins\Starter\Support\Settings;
+use Inventoros\Plugins\ShipStation\Console\PruneActivityCommand;
+use Inventoros\Plugins\ShipStation\Http\Controllers\SettingsController;
+use Inventoros\Plugins\ShipStation\Jobs\RecordActivity;
+use Inventoros\Plugins\ShipStation\Support\Permissions;
+use Inventoros\Plugins\ShipStation\Support\Settings;
 
 /**
  * Everything the plugin registers with Inventoros, in one place.
@@ -20,9 +20,9 @@ use Inventoros\Plugins\Starter\Support\Settings;
  * may query the database at registration time: this runs on every request,
  * and before the installer has created any tables.
  */
-final class StarterPlugin
+final class ShipStationPlugin
 {
-    public const SLUG = 'starter';
+    public const SLUG = 'shipstation';
 
     /**
      * @param  array<string, mixed>  $manifest
@@ -47,7 +47,7 @@ final class StarterPlugin
 
     /**
      * Server-side strings (flash messages, page titles) live in
-     * lang/{locale}/messages.php and are read as __('starter::messages.key').
+     * lang/{locale}/messages.php and are read as __('shipstation::messages.key').
      */
     private function registerTranslations(): void
     {
@@ -65,7 +65,7 @@ final class StarterPlugin
         }
 
         foreach (Permissions::definitions() as $name => [$label, $description]) {
-            register_permission($name, $label, $description, 'Starter');
+            register_permission($name, $label, $description, 'ShipStation');
         }
     }
 
@@ -73,14 +73,14 @@ final class StarterPlugin
      * Write routes. Reads are plugin pages (register_page); writes are plain
      * Laravel routes in the `web` group, so they get the session, CSRF,
      * two-factor and locale middleware like every core form. They live under
-     * /starter/actions so they never share a URI with a plugin page (a page
+     * /shipstation/actions so they never share a URI with a plugin page (a page
      * whose URI is already routed, for any method, is skipped by core).
      */
     private function registerRoutes(): void
     {
         Route::middleware(['web', 'auth'])
-            ->prefix(self::SLUG.'/actions')
-            ->name(self::SLUG.'.')
+            ->prefix('p/'.self::SLUG.'/actions')
+            ->name('plg.'.self::SLUG.'.')
             ->group(function (): void {
                 Route::put('settings', [SettingsController::class, 'update'])->name('settings.update');
             });
@@ -88,9 +88,9 @@ final class StarterPlugin
 
     private function registerPages(): void
     {
-        register_page(self::SLUG.'.settings', 'Plugin::'.self::SLUG.'/Settings', [
-            'uri' => self::SLUG.'/settings',
-            'title' => 'Starter',
+        register_page('plg.'.self::SLUG.'.settings', 'Plugin::'.self::SLUG.'/Settings', [
+            'uri' => 'p/'.self::SLUG.'/settings',
+            'title' => 'ShipStation',
             'permission' => Permissions::manage(),
             'props' => fn ($request, $user) => SettingsController::pageProps($user),
         ]);
@@ -99,8 +99,8 @@ final class StarterPlugin
     private function registerNavigation(): void
     {
         register_menu_item([
-            'label' => 'Starter',
-            'route' => self::SLUG.'.settings',
+            'label' => 'ShipStation',
+            'route' => 'plg.'.self::SLUG.'.settings',
             'permission' => Permissions::manage(),
             'position' => 900,
         ]);
@@ -150,7 +150,7 @@ final class StarterPlugin
     private function registerSchedule(): void
     {
         $define = static function (Schedule $schedule): void {
-            $schedule->command('starter:prune-activity')
+            $schedule->command('shipstation:prune-activity')
                 ->dailyAt('04:10')
                 ->withoutOverlapping();
         };
