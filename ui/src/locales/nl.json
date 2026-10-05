@@ -1,0 +1,239 @@
+{
+    "menu": {
+        "shipstation": "ShipStation"
+    },
+    "permissions": {
+        "view": {
+            "label": "ShipStation-synchronisatie bekijken",
+            "description": "ShipStation-verbindingen, synchronisatiestatus, koppelingen, geschiedenis en fouten bekijken"
+        },
+        "manage": {
+            "label": "ShipStation-synchronisatie beheren",
+            "description": "ShipStation-accounts verbinden, synchronisatie-instellingen en koppelingen wijzigen, bestellingen pushen, synchronisaties starten en mislukt werk opnieuw proberen"
+        }
+    },
+    "nav": {
+        "overview": "Accounts",
+        "mappings": "Koppelingen",
+        "activity": "Activiteit"
+    },
+    "overview": {
+        "title": "ShipStation",
+        "description": "Stuur bestellingen die klaar zijn voor verzending naar ShipStation en haal de zendingen en trackinggegevens terug. Alles draait op de achtergrond, zodat Inventoros nooit op ShipStation hoeft te wachten.",
+        "empty": "Nog geen ShipStation-account verbonden.",
+        "emptyReadOnly": "Nog geen ShipStation-account verbonden. Vraag iemand die ShipStation kan beheren om een account te verbinden.",
+        "connect": "ShipStation-account verbinden",
+        "connectAnother": "Nog een account verbinden",
+        "setupHint": "Open in ShipStation Settings, dan Account, dan API Settings, en genereer een API-sleutel en secret. Plak ze hier allebei. Ze worden versleuteld opgeslagen en nooit meer getoond.",
+        "stores": "{count} actieve winkel(s)",
+        "trigger": "Pusht bestellingen: {trigger}",
+        "unmapped": "{count} ShipStation-winkel(s) of -magazijn(en) zijn nog niet gekoppeld.",
+        "mapNow": "Nu koppelen"
+    },
+    "form": {
+        "name": "Naam",
+        "namePlaceholder": "Hoofdaccount",
+        "apiKey": "API-sleutel",
+        "apiKeyHint": "In ShipStation: Settings, Account, API Settings.",
+        "apiSecret": "API secret",
+        "apiSecretHint": "Wordt in ShipStation naast de API-sleutel getoond.",
+        "keepSecret": "Laat leeg om de opgeslagen waarde te behouden.",
+        "trigger": "Wanneer een bestelling naar ShipStation gaat",
+        "triggers": {
+            "processing": "Wanneer deze is goedgekeurd en in behandeling is",
+            "approved": "Zodra deze is goedgekeurd",
+            "manual": "Alleen wanneer iemand deze pusht"
+        },
+        "orders": "Bestellingen",
+        "pushCancellations": "De ShipStation-bestelling annuleren wanneer de bestelling wordt geannuleerd of verwijderd",
+        "pushShipped": "Als verzonden markeren in ShipStation wanneer deze vanuit Inventoros wordt verzonden",
+        "onlyMappedWarehouses": "Alleen bestellingen versturen uit magazijnen die aan een ShipStation-magazijn zijn gekoppeld",
+        "shipments": "Zendingen",
+        "importShipments": "ShipStation-zendingen en trackinggegevens vastleggen in Inventoros",
+        "notifyCustomer": "De klant ook vanuit Inventoros e-mailen (ShipStation doet dit meestal al)",
+        "shipmentsSince": "Zendingen inlezen die zijn verzonden op of na",
+        "orderKeyPrefix": "Voorvoegsel bestelsleutel",
+        "orderKeyPrefixHint": "Optioneel. Alleen nodig wanneer twee Inventoros-installaties één ShipStation-account delen. Ligt vast zodra er bestellingen zijn verstuurd.",
+        "save": "Opslaan",
+        "saveAndTest": "Opslaan en testen",
+        "cancel": "Annuleren"
+    },
+    "connection": {
+        "test": "Verbinding testen",
+        "edit": "Instellingen",
+        "disconnect": "Verbinding verbreken",
+        "confirmDisconnect": "Verbinding met {name} verbreken? De webhook wordt uit ShipStation verwijderd en de koppelingen en geschiedenis worden verwijderd. Bestellingen en zendingen in Inventoros blijven behouden.",
+        "resume": "Synchronisatie hervatten",
+        "pausedUntil": "De synchronisatie is na herhaalde fouten gepauzeerd tot {time}.",
+        "lastError": "Laatste fout",
+        "webhookUrl": "Webhookadres",
+        "webhooksRegistered": "SHIP_NOTIFY-webhook geabonneerd",
+        "webhooksPending": "De webhook wordt geabonneerd zodra de verbindingstest is geslaagd.",
+        "webhooksMissing": "ShipStation kan alleen een openbaar https-adres aanroepen, dus er is geen webhook geabonneerd. Zendingen worden nog steeds elke 15 minuten ingelezen.",
+        "credentials": "Inloggegevens",
+        "credentialsSet": "API-sleutel en secret opgeslagen",
+        "credentialsMissing": "Inloggegevens ontbreken",
+        "sync": "Synchronisatie",
+        "initialSync": "Volledige synchronisatie uitvoeren",
+        "resync": "{resource} synchroniseren",
+        "lastTested": "Laatst getest {time}",
+        "pushOrder": "Nu een bestelling pushen",
+        "orderNumber": "Bestelnummer",
+        "push": "Pushen",
+        "pushOrderHint": "Verstuurt de bestelling ongeacht de triggerinstelling, zodra deze is goedgekeurd."
+    },
+    "resources": {
+        "all": "alles",
+        "stores": "winkels en magazijnen",
+        "orders": "openstaande bestellingen",
+        "shipments": "zendingen"
+    },
+    "health": {
+        "lastSync": "Laatste synchronisatie",
+        "never": "Nooit",
+        "pushed": "Bestellingen verstuurd",
+        "pushedHint": "Bestellingen in ShipStation",
+        "shipments": "Zendingen vastgelegd",
+        "shipmentsHint": "Uit ShipStation",
+        "queue": "Werk in wachtrij",
+        "queueHint": "{inbox} webhook(s), {outbox} push(es), {running} lopend",
+        "errorRate": "Foutpercentage (24 u)",
+        "errorRateHint": "{failed} van {total} runs",
+        "failed": "Mislukte items",
+        "failedHint": "Probeer ze opnieuw onder Activiteit"
+    },
+    "states": {
+        "healthy": "Gezond",
+        "degraded": "Recente fouten",
+        "paused": "Gepauzeerd",
+        "error": "Fout",
+        "disconnected": "Verbinding wordt verbroken",
+        "pending": "Wordt getest"
+    },
+    "triggers": {
+        "processing": "goedgekeurd en in behandeling",
+        "approved": "zodra goedgekeurd",
+        "manual": "handmatig",
+        "schedule": "planning",
+        "user": "een persoon",
+        "webhook": "webhook",
+        "hook": "bestelwijziging",
+        "retry": "nieuwe poging"
+    },
+    "types": {
+        "initial": "Volledige synchronisatie",
+        "incremental": "Incrementeel",
+        "manual": "Handmatig",
+        "push": "Push",
+        "webhook": "Webhook"
+    },
+    "mappings": {
+        "title": "Koppelingen",
+        "description": "Welk ShipStation-record bij welk Inventoros-record hoort: verstuurde bestellingen, vastgelegde zendingen, en de winkels en verzendmagazijnen die uw Inventoros-magazijnen gebruiken.",
+        "account": "Account",
+        "orders": "Bestellingen",
+        "shipments": "Zendingen",
+        "stores": "Winkels",
+        "warehouses": "Verzendmagazijnen",
+        "hints": {
+            "order": "Bestellingen die naar ShipStation zijn verstuurd. Push er een opnieuw om de huidige regels en het huidige adres te versturen.",
+            "shipment": "ShipStation-zendingen die bij Inventoros-bestellingen zijn vastgelegd. Elke zending wordt één keer vastgelegd, hoe vaak ShipStation deze ook meldt.",
+            "store": "Bestellingen uit een magazijn gaan naar de winkel die eraan is gekoppeld; alle andere bestellingen gaan naar de standaardwinkel.",
+            "warehouse": "Elk Inventoros-magazijn verzendt vanuit het ShipStation-magazijn dat eraan is gekoppeld."
+        },
+        "search": "Zoek op naam, nummer of id",
+        "all": "Alle",
+        "shipstation": "ShipStation",
+        "inventoros": "Inventoros",
+        "status": "Status",
+        "actions": "Acties",
+        "confirm": "Bevestigen",
+        "warehouse": "Magazijn",
+        "defaultStore": "Standaardwinkel",
+        "ssDefault": "ShipStation-standaard",
+        "orderKey": "Sleutel",
+        "ssOrder": "bestelling {id}",
+        "shipmentCount": "{count} zending(en)",
+        "shipmentNumber": "zending #{id}",
+        "save": "Opslaan",
+        "reset": "Wissen",
+        "repush": "Opnieuw pushen",
+        "refetch": "Opnieuw ophalen",
+        "none": "Niet gekoppeld",
+        "empty": {
+            "order": "Er is nog geen bestelling verstuurd. Bestellingen gaan zodra ze klaar zijn voor verzending.",
+            "shipment": "Er is nog geen zending vastgelegd.",
+            "store": "Hier is niets te zien. Synchroniseer winkels en magazijnen vanaf de pagina Accounts.",
+            "warehouse": "Hier is niets te zien. Synchroniseer winkels en magazijnen vanaf de pagina Accounts."
+        },
+        "noStore": "Verbind eerst een ShipStation-account.",
+        "previous": "Vorige",
+        "next": "Volgende",
+        "page": "Pagina {page} van {pages}"
+    },
+    "statuses": {
+        "mapped": "Gekoppeld",
+        "suggested": "Voorgesteld",
+        "unmatched": "Niet gematcht",
+        "conflict": "Conflict",
+        "ignored": "Overgeslagen",
+        "pending": "Niet gekoppeld"
+    },
+    "ssStatus": {
+        "awaiting_payment": "wacht op betaling",
+        "awaiting_shipment": "wacht op verzending",
+        "pending_fulfillment": "wacht op afhandeling",
+        "on_hold": "in de wacht",
+        "shipped": "verzonden",
+        "cancelled": "geannuleerd"
+    },
+    "activity": {
+        "title": "Synchronisatieactiviteit",
+        "description": "Elke push, webhook en synchronisatie: wat er is gewijzigd en wat er is mislukt.",
+        "runs": "Synchronisatiegeschiedenis",
+        "errors": "Fouten en waarschuwingen",
+        "failed": "Mislukte items",
+        "when": "Wanneer",
+        "type": "Type",
+        "resource": "Wat",
+        "trigger": "Gestart door",
+        "result": "Resultaat",
+        "counts": "Aantallen",
+        "countsValue": "{processed} gelezen, {created} aangemaakt, {updated} bijgewerkt, {skipped} overgeslagen, {failed} mislukt",
+        "message": "Bericht",
+        "details": "Details",
+        "hideDetails": "Details verbergen",
+        "kind": "Werk",
+        "reference": "Betreft",
+        "error": "Fout",
+        "attempts": "Pogingen",
+        "retry": "Opnieuw proberen",
+        "dismiss": "Negeren",
+        "noRuns": "Nog geen synchronisaties.",
+        "noErrors": "Geen fouten of waarschuwingen.",
+        "noFailed": "Niets wacht op een nieuwe poging.",
+        "runLog": "Logboek van deze run"
+    },
+    "kinds": {
+        "push_order": "Bestelling pushen",
+        "push_orders": "Bestellingen pushen",
+        "import_shipments": "Zendingen importeren",
+        "process_webhook": "Webhook",
+        "run_sync": "Synchronisatie",
+        "register_webhooks": "Webhookabonnement",
+        "disconnect": "Verbinding verbreken",
+        "test_connection": "Verbindingstest"
+    },
+    "runStatus": {
+        "queued": "In wachtrij",
+        "running": "Actief",
+        "succeeded": "Geslaagd",
+        "partial": "Deels mislukt",
+        "failed": "Mislukt"
+    },
+    "levels": {
+        "info": "Info",
+        "warning": "Waarschuwing",
+        "error": "Fout"
+    }
+}

@@ -1,0 +1,239 @@
+{
+    "menu": {
+        "shipstation": "ShipStation"
+    },
+    "permissions": {
+        "view": {
+            "label": "ShipStation senkronizasyonunu görüntüle",
+            "description": "ShipStation bağlantılarını, senkronizasyon durumunu, eşlemeleri, geçmişi ve hataları görün"
+        },
+        "manage": {
+            "label": "ShipStation senkronizasyonunu yönet",
+            "description": "ShipStation hesaplarını bağlayın, senkronizasyon ayarlarını ve eşlemeleri değiştirin, sipariş gönderin, senkronizasyon başlatın ve başarısız işleri yeniden deneyin"
+        }
+    },
+    "nav": {
+        "overview": "Hesaplar",
+        "mappings": "Eşlemeler",
+        "activity": "Etkinlik"
+    },
+    "overview": {
+        "title": "ShipStation",
+        "description": "Gönderime hazır siparişleri ShipStation'a gönderin, gönderileri ve takip bilgilerini geri alın. Her şey arka planda çalışır, bu sayede Inventoros ShipStation'ı asla beklemez.",
+        "empty": "Henüz bağlı bir ShipStation hesabı yok.",
+        "emptyReadOnly": "Henüz bağlı bir ShipStation hesabı yok. ShipStation'ı yönetebilen birinden bir hesap bağlamasını isteyin.",
+        "connect": "ShipStation hesabı bağla",
+        "connectAnother": "Başka bir hesap bağla",
+        "setupHint": "ShipStation'da Settings, ardından Account, ardından API Settings bölümünü açın ve bir API anahtarı ile gizli anahtar oluşturun. İkisini de buraya yapıştırın. Şifrelenmiş olarak saklanır ve bir daha gösterilmez.",
+        "stores": "{count} etkin mağaza",
+        "trigger": "Siparişleri gönderir: {trigger}",
+        "unmapped": "{count} ShipStation mağazası veya deposu henüz eşlenmedi.",
+        "mapNow": "Şimdi eşle"
+    },
+    "form": {
+        "name": "Ad",
+        "namePlaceholder": "Ana hesap",
+        "apiKey": "API anahtarı",
+        "apiKeyHint": "ShipStation'da: Settings, Account, API Settings.",
+        "apiSecret": "API gizli anahtarı",
+        "apiSecretHint": "ShipStation'da API anahtarının yanında gösterilir.",
+        "keepSecret": "Kaydedilen değeri korumak için boş bırakın.",
+        "trigger": "Bir sipariş ShipStation'a ne zaman gider",
+        "triggers": {
+            "processing": "Onaylandığında ve işleme alındığında",
+            "approved": "Onaylanır onaylanmaz",
+            "manual": "Yalnızca biri gönderdiğinde"
+        },
+        "orders": "Siparişler",
+        "pushCancellations": "Sipariş iptal edildiğinde veya silindiğinde ShipStation siparişini iptal et",
+        "pushShipped": "Inventoros'tan gönderildiğinde ShipStation'da gönderildi olarak işaretle",
+        "onlyMappedWarehouses": "Yalnızca bir ShipStation deposuyla eşlenen depolardaki siparişleri gönder",
+        "shipments": "Gönderiler",
+        "importShipments": "ShipStation gönderilerini ve takip bilgilerini Inventoros'a kaydet",
+        "notifyCustomer": "Müşteriye Inventoros'tan da e-posta gönder (genellikle ShipStation gönderir)",
+        "shipmentsSince": "Şu tarihten itibaren gönderilen gönderileri oku",
+        "orderKeyPrefix": "Sipariş anahtarı ön eki",
+        "orderKeyPrefixHint": "İsteğe bağlı. Yalnızca iki Inventoros kurulumu tek bir ShipStation hesabını paylaştığında gerekir. Siparişler gönderildikten sonra değiştirilemez.",
+        "save": "Kaydet",
+        "saveAndTest": "Kaydet ve test et",
+        "cancel": "İptal"
+    },
+    "connection": {
+        "test": "Bağlantıyı test et",
+        "edit": "Ayarlar",
+        "disconnect": "Bağlantıyı kes",
+        "confirmDisconnect": "{name} bağlantısı kesilsin mi? Webhook'u ShipStation'dan kaldırılır, eşlemeleri ve geçmişi silinir. Inventoros'taki siparişler ve gönderiler korunur.",
+        "resume": "Senkronizasyonu sürdür",
+        "pausedUntil": "Tekrarlanan hatalar nedeniyle senkronizasyon {time} zamanına kadar duraklatıldı.",
+        "lastError": "Son hata",
+        "webhookUrl": "Webhook adresi",
+        "webhooksRegistered": "SHIP_NOTIFY webhook aboneliği yapıldı",
+        "webhooksPending": "Webhook aboneliği, bağlantı testi geçtikten sonra yapılır.",
+        "webhooksMissing": "ShipStation yalnızca herkese açık bir https adresini çağırabilir, bu yüzden webhook aboneliği yapılmadı. Gönderiler yine de her 15 dakikada bir okunur.",
+        "credentials": "Kimlik bilgileri",
+        "credentialsSet": "API anahtarı ve gizli anahtar kaydedildi",
+        "credentialsMissing": "Kimlik bilgileri eksik",
+        "sync": "Senkronizasyon",
+        "initialSync": "Tam senkronizasyon çalıştır",
+        "resync": "Senkronize et: {resource}",
+        "lastTested": "Son test {time}",
+        "pushOrder": "Şimdi bir sipariş gönder",
+        "orderNumber": "Sipariş numarası",
+        "push": "Gönder",
+        "pushOrderHint": "Tetikleyici ayarı ne olursa olsun, onaylandığı anda gönderir."
+    },
+    "resources": {
+        "all": "her şey",
+        "stores": "mağazalar ve depolar",
+        "orders": "açık siparişler",
+        "shipments": "gönderiler"
+    },
+    "health": {
+        "lastSync": "Son senkronizasyon",
+        "never": "Hiçbir zaman",
+        "pushed": "Gönderilen siparişler",
+        "pushedHint": "ShipStation'daki siparişler",
+        "shipments": "Kaydedilen gönderiler",
+        "shipmentsHint": "ShipStation'dan",
+        "queue": "Bekleyen iş",
+        "queueHint": "{inbox} webhook, {outbox} gönderim, {running} çalışıyor",
+        "errorRate": "Hata oranı (24 sa)",
+        "errorRateHint": "{total} çalıştırmadan {failed} tanesi",
+        "failed": "Başarısız öğeler",
+        "failedHint": "Etkinlik altında yeniden deneyin"
+    },
+    "states": {
+        "healthy": "Sağlıklı",
+        "degraded": "Son hatalar",
+        "paused": "Duraklatıldı",
+        "error": "Hata",
+        "disconnected": "Bağlantı kesiliyor",
+        "pending": "Test ediliyor"
+    },
+    "triggers": {
+        "processing": "onaylandığında ve işleme alındığında",
+        "approved": "onaylanır onaylanmaz",
+        "manual": "elle",
+        "schedule": "zamanlama",
+        "user": "bir kişi",
+        "webhook": "webhook",
+        "hook": "sipariş değişikliği",
+        "retry": "yeniden deneme"
+    },
+    "types": {
+        "initial": "Tam senkronizasyon",
+        "incremental": "Artımlı",
+        "manual": "Elle",
+        "push": "Gönderim",
+        "webhook": "Webhook"
+    },
+    "mappings": {
+        "title": "Eşlemeler",
+        "description": "Hangi ShipStation kaydının hangi Inventoros kaydına karşılık geldiği: gönderilen siparişler, kaydedilen gönderiler ve Inventoros depolarınızın kullandığı mağazalar ile çıkış depoları.",
+        "account": "Hesap",
+        "orders": "Siparişler",
+        "shipments": "Gönderiler",
+        "stores": "Mağazalar",
+        "warehouses": "Çıkış depoları",
+        "hints": {
+            "order": "ShipStation'a gönderilen siparişler. Güncel satırlarını ve adresini göndermek için birini yeniden gönderin.",
+            "shipment": "Inventoros siparişlerine kaydedilen ShipStation gönderileri. ShipStation ne kadar sık bildirirse bildirsin, her biri bir kez kaydedilir.",
+            "store": "Bir depodaki siparişler o depoyla eşlenen mağazaya gider; diğer tüm siparişler varsayılan mağazaya gider.",
+            "warehouse": "Her Inventoros deposu, kendisiyle eşlenen ShipStation deposundan gönderim yapar."
+        },
+        "search": "Ad, numara veya kimliğe göre ara",
+        "all": "Tümü",
+        "shipstation": "ShipStation",
+        "inventoros": "Inventoros",
+        "status": "Durum",
+        "actions": "İşlemler",
+        "confirm": "Onayla",
+        "warehouse": "Depo",
+        "defaultStore": "Varsayılan mağaza",
+        "ssDefault": "ShipStation varsayılanı",
+        "orderKey": "Anahtar",
+        "ssOrder": "sipariş {id}",
+        "shipmentCount": "{count} gönderi",
+        "shipmentNumber": "gönderi #{id}",
+        "save": "Kaydet",
+        "reset": "Temizle",
+        "repush": "Yeniden gönder",
+        "refetch": "Yeniden getir",
+        "none": "Bağlı değil",
+        "empty": {
+            "order": "Henüz hiçbir sipariş gönderilmedi. Siparişler gönderime hazır olduklarında gider.",
+            "shipment": "Henüz hiçbir gönderi kaydedilmedi.",
+            "store": "Burada hiçbir şey yok. Mağazaları ve depoları Hesaplar sayfasından senkronize edin.",
+            "warehouse": "Burada hiçbir şey yok. Mağazaları ve depoları Hesaplar sayfasından senkronize edin."
+        },
+        "noStore": "Önce bir ShipStation hesabı bağlayın.",
+        "previous": "Önceki",
+        "next": "Sonraki",
+        "page": "{pages} sayfadan {page}. sayfa"
+    },
+    "statuses": {
+        "mapped": "Eşlendi",
+        "suggested": "Önerildi",
+        "unmatched": "Eşleşmedi",
+        "conflict": "Çakışma",
+        "ignored": "Atlandı",
+        "pending": "Eşlenmedi"
+    },
+    "ssStatus": {
+        "awaiting_payment": "ödeme bekleniyor",
+        "awaiting_shipment": "gönderim bekleniyor",
+        "pending_fulfillment": "karşılama bekleniyor",
+        "on_hold": "beklemede",
+        "shipped": "gönderildi",
+        "cancelled": "iptal edildi"
+    },
+    "activity": {
+        "title": "Senkronizasyon etkinliği",
+        "description": "Her gönderim, webhook ve senkronizasyon: neyin değiştiği ve neyin başarısız olduğu.",
+        "runs": "Senkronizasyon geçmişi",
+        "errors": "Hatalar ve uyarılar",
+        "failed": "Başarısız öğeler",
+        "when": "Ne zaman",
+        "type": "Tür",
+        "resource": "Ne",
+        "trigger": "Başlatan",
+        "result": "Sonuç",
+        "counts": "Sayılar",
+        "countsValue": "{processed} okundu, {created} oluşturuldu, {updated} güncellendi, {skipped} atlandı, {failed} başarısız",
+        "message": "Mesaj",
+        "details": "Ayrıntılar",
+        "hideDetails": "Ayrıntıları gizle",
+        "kind": "İş",
+        "reference": "İlgili",
+        "error": "Hata",
+        "attempts": "Denemeler",
+        "retry": "Yeniden dene",
+        "dismiss": "Kapat",
+        "noRuns": "Henüz senkronizasyon yok.",
+        "noErrors": "Hata veya uyarı yok.",
+        "noFailed": "Yeniden denemeyi bekleyen hiçbir şey yok.",
+        "runLog": "Bu çalıştırmanın günlüğü"
+    },
+    "kinds": {
+        "push_order": "Sipariş gönderimi",
+        "push_orders": "Sipariş gönderimleri",
+        "import_shipments": "Gönderi içe aktarma",
+        "process_webhook": "Webhook",
+        "run_sync": "Senkronizasyon",
+        "register_webhooks": "Webhook aboneliği",
+        "disconnect": "Bağlantıyı kesme",
+        "test_connection": "Bağlantı testi"
+    },
+    "runStatus": {
+        "queued": "Kuyrukta",
+        "running": "Çalışıyor",
+        "succeeded": "Başarılı",
+        "partial": "Kısmen başarısız",
+        "failed": "Başarısız"
+    },
+    "levels": {
+        "info": "Bilgi",
+        "warning": "Uyarı",
+        "error": "Hata"
+    }
+}

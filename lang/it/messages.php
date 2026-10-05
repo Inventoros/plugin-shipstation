@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'connection_saved' => 'Account ShipStation salvato. Test della connessione in corso in background.',
+    'connection_updated' => 'Impostazioni di connessione salvate.',
+    'connection_removed' => 'Account ShipStation disconnesso. Il suo webhook è in fase di rimozione; gli ordini e le spedizioni in Inventoros vengono conservati.',
+    'test_queued' => 'Test di connessione in coda.',
+    'resumed' => 'Sincronizzazione ripresa.',
+    'sync_queued' => 'Sincronizzazione in coda. Seguila in Attività.',
+    'cannot_sync' => 'Questa connessione non può sincronizzarsi finché il suo test non viene superato e non è più in pausa.',
+    'account_taken' => 'Questo account ShipStation è già connesso.',
+    'key_and_secret' => 'Inserisci sia la chiave API sia il secret API per modificarli.',
+    'prefix_locked' => 'Il prefisso chiave ordine non può cambiare dopo che gli ordini sono stati inviati: ShipStation li trova tramite questo prefisso.',
+    'order_not_found' => 'Nessun ordine ha questo numero.',
+    'push_queued' => 'Ordine :number in coda per ShipStation.',
+    'nothing_to_confirm' => 'Non c\'è nessun suggerimento da confermare.',
+    'mapping_confirmed' => 'Corrispondenza confermata.',
+    'mapping_linked' => 'Corrispondenza salvata.',
+    'mapping_taken' => 'Quel magazzino è già associato a un altro record ShipStation di questo tipo.',
+    'unknown_warehouse' => 'Scegli uno dei tuoi magazzini.',
+    'cannot_link' => 'Ordini e spedizioni vengono collegati durante la sincronizzazione.',
+    'mapping_reset' => 'Corrispondenza cancellata.',
+    'cannot_reset' => 'Le corrispondenze di ordini e spedizioni non possono essere cancellate.',
+    'resync_queued' => 'Risincronizzazione in coda.',
+    'cannot_resync' => 'Solo gli ordini inviati e le spedizioni registrate possono essere risincronizzati.',
+    'retry_queued' => 'Nuovo tentativo in coda.',
+    'dismissed' => 'Ignorato.',
+];

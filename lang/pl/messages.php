@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'connection_saved' => 'Konto ShipStation zapisane. Połączenie jest testowane w tle.',
+    'connection_updated' => 'Ustawienia połączenia zapisane.',
+    'connection_removed' => 'Konto ShipStation odłączone. Jego webhook jest usuwany; zamówienia i przesyłki w Inventoros zostają zachowane.',
+    'test_queued' => 'Test połączenia dodany do kolejki.',
+    'resumed' => 'Synchronizacja wznowiona.',
+    'sync_queued' => 'Synchronizacja dodana do kolejki. Śledź ją w sekcji Aktywność.',
+    'cannot_sync' => 'To połączenie nie może się synchronizować, dopóki jego test się nie powiedzie i nie zostanie zdjęte wstrzymanie.',
+    'account_taken' => 'To konto ShipStation jest już połączone.',
+    'key_and_secret' => 'Aby je zmienić, wprowadź zarówno klucz API, jak i klucz tajny API.',
+    'prefix_locked' => 'Prefiksu klucza zamówienia nie można zmienić po wysłaniu zamówień: ShipStation odnajduje je po nim.',
+    'order_not_found' => 'Żadne zamówienie nie ma tego numeru.',
+    'push_queued' => 'Zamówienie :number dodane do kolejki do ShipStation.',
+    'nothing_to_confirm' => 'Nie ma propozycji do potwierdzenia.',
+    'mapping_confirmed' => 'Mapowanie potwierdzone.',
+    'mapping_linked' => 'Mapowanie zapisane.',
+    'mapping_taken' => 'Ten magazyn jest już zmapowany na inny rekord ShipStation tego rodzaju.',
+    'unknown_warehouse' => 'Wybierz jeden ze swoich magazynów.',
+    'cannot_link' => 'Zamówienia i przesyłki są łączone podczas synchronizacji.',
+    'mapping_reset' => 'Mapowanie wyczyszczone.',
+    'cannot_reset' => 'Mapowań zamówień i przesyłek nie można wyczyścić.',
+    'resync_queued' => 'Ponowna synchronizacja dodana do kolejki.',
+    'cannot_resync' => 'Ponownie zsynchronizować można tylko wysłane zamówienia i zapisane przesyłki.',
+    'retry_queued' => 'Ponowna próba dodana do kolejki.',
+    'dismissed' => 'Odrzucone.',
+];

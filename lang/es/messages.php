@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'connection_saved' => 'Cuenta de ShipStation guardada. Probando la conexión en segundo plano.',
+    'connection_updated' => 'Ajustes de conexión guardados.',
+    'connection_removed' => 'Cuenta de ShipStation desconectada. Se está eliminando su webhook; los pedidos y envíos en Inventoros se conservan.',
+    'test_queued' => 'Prueba de conexión en cola.',
+    'resumed' => 'Sincronización reanudada.',
+    'sync_queued' => 'Sincronización en cola. Sígala en Actividad.',
+    'cannot_sync' => 'Esta conexión no puede sincronizar hasta que su prueba se supere y no esté en pausa.',
+    'account_taken' => 'Esta cuenta de ShipStation ya está conectada.',
+    'key_and_secret' => 'Introduzca la clave y el secreto de API para cambiarlos.',
+    'prefix_locked' => 'El prefijo de clave de pedido no puede cambiar después de enviar pedidos: ShipStation los encuentra por él.',
+    'order_not_found' => 'Ningún pedido tiene este número.',
+    'push_queued' => 'Pedido :number en cola para ShipStation.',
+    'nothing_to_confirm' => 'No hay ninguna sugerencia que confirmar.',
+    'mapping_confirmed' => 'Asignación confirmada.',
+    'mapping_linked' => 'Asignación guardada.',
+    'mapping_taken' => 'Ese almacén ya está asignado a otro registro de ShipStation de este tipo.',
+    'unknown_warehouse' => 'Elija uno de sus almacenes.',
+    'cannot_link' => 'Los pedidos y envíos se vinculan cuando se sincronizan.',
+    'mapping_reset' => 'Asignación eliminada.',
+    'cannot_reset' => 'Las asignaciones de pedidos y envíos no se pueden eliminar.',
+    'resync_queued' => 'Resincronización en cola.',
+    'cannot_resync' => 'Solo los pedidos enviados y los envíos registrados se pueden resincronizar.',
+    'retry_queued' => 'Reintento en cola.',
+    'dismissed' => 'Descartado.',
+];

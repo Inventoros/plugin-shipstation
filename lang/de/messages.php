@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'connection_saved' => 'ShipStation-Konto gespeichert. Die Verbindung wird im Hintergrund getestet.',
+    'connection_updated' => 'Verbindungseinstellungen gespeichert.',
+    'connection_removed' => 'ShipStation-Konto getrennt. Der Webhook wird entfernt; Bestellungen und Sendungen in Inventoros bleiben erhalten.',
+    'test_queued' => 'Verbindungstest eingereiht.',
+    'resumed' => 'Synchronisierung fortgesetzt.',
+    'sync_queued' => 'Synchronisierung eingereiht. Verfolgen Sie sie unter Aktivität.',
+    'cannot_sync' => 'Diese Verbindung kann erst synchronisieren, wenn ihr Test erfolgreich war und sie nicht pausiert ist.',
+    'account_taken' => 'Dieses ShipStation-Konto ist bereits verbunden.',
+    'key_and_secret' => 'Geben Sie sowohl den API Key als auch das API Secret ein, um sie zu ändern.',
+    'prefix_locked' => 'Das Präfix für Bestellschlüssel kann nicht mehr geändert werden, nachdem Bestellungen übertragen wurden: ShipStation findet sie darüber.',
+    'order_not_found' => 'Keine Bestellung hat diese Nummer.',
+    'push_queued' => 'Bestellung :number für ShipStation eingereiht.',
+    'nothing_to_confirm' => 'Es gibt keinen Vorschlag zu bestätigen.',
+    'mapping_confirmed' => 'Zuordnung bestätigt.',
+    'mapping_linked' => 'Zuordnung gespeichert.',
+    'mapping_taken' => 'Dieses Lager ist bereits einem anderen ShipStation-Datensatz dieser Art zugeordnet.',
+    'unknown_warehouse' => 'Wählen Sie eines Ihrer Lager aus.',
+    'cannot_link' => 'Bestellungen und Sendungen werden bei der Synchronisierung verknüpft.',
+    'mapping_reset' => 'Zuordnung aufgehoben.',
+    'cannot_reset' => 'Bestell- und Sendungszuordnungen können nicht aufgehoben werden.',
+    'resync_queued' => 'Erneute Synchronisierung eingereiht.',
+    'cannot_resync' => 'Nur übertragene Bestellungen und erfasste Sendungen können erneut synchronisiert werden.',
+    'retry_queued' => 'Erneuter Versuch eingereiht.',
+    'dismissed' => 'Verworfen.',
+];

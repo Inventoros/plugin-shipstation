@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'connection_saved' => 'ShipStation hesabı kaydedildi. Bağlantı arka planda test ediliyor.',
+    'connection_updated' => 'Bağlantı ayarları kaydedildi.',
+    'connection_removed' => 'ShipStation hesabının bağlantısı kesildi. Webhook\'u kaldırılıyor; Inventoros\'taki siparişler ve gönderiler korunur.',
+    'test_queued' => 'Bağlantı testi kuyruğa alındı.',
+    'resumed' => 'Senkronizasyon sürdürüldü.',
+    'sync_queued' => 'Senkronizasyon kuyruğa alındı. Etkinlik altında takip edin.',
+    'cannot_sync' => 'Bu bağlantı, testi geçip duraklatması kaldırılana kadar senkronize olamaz.',
+    'account_taken' => 'Bu ShipStation hesabı zaten bağlı.',
+    'key_and_secret' => 'Değiştirmek için hem API anahtarını hem de API gizli anahtarını girin.',
+    'prefix_locked' => 'Siparişler gönderildikten sonra sipariş anahtarı ön eki değiştirilemez: ShipStation onları bu ön ekle bulur.',
+    'order_not_found' => 'Bu numaraya sahip bir sipariş yok.',
+    'push_queued' => ':number numaralı sipariş ShipStation için kuyruğa alındı.',
+    'nothing_to_confirm' => 'Onaylanacak bir öneri yok.',
+    'mapping_confirmed' => 'Eşleme onaylandı.',
+    'mapping_linked' => 'Eşleme kaydedildi.',
+    'mapping_taken' => 'Bu depo zaten bu türden başka bir ShipStation kaydıyla eşlenmiş.',
+    'unknown_warehouse' => 'Depolarınızdan birini seçin.',
+    'cannot_link' => 'Siparişler ve gönderiler senkronize edildiklerinde bağlanır.',
+    'mapping_reset' => 'Eşleme temizlendi.',
+    'cannot_reset' => 'Sipariş ve gönderi eşlemeleri temizlenemez.',
+    'resync_queued' => 'Yeniden senkronizasyon kuyruğa alındı.',
+    'cannot_resync' => 'Yalnızca gönderilmiş siparişler ve kaydedilmiş gönderiler yeniden senkronize edilebilir.',
+    'retry_queued' => 'Yeniden deneme kuyruğa alındı.',
+    'dismissed' => 'Kapatıldı.',
+];

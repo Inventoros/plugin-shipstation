@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'connection_saved' => 'ShipStation-account opgeslagen. De verbinding wordt op de achtergrond getest.',
+    'connection_updated' => 'Verbindingsinstellingen opgeslagen.',
+    'connection_removed' => 'Verbinding met ShipStation-account verbroken. De webhook wordt verwijderd; bestellingen en zendingen in Inventoros blijven behouden.',
+    'test_queued' => 'Verbindingstest in wachtrij geplaatst.',
+    'resumed' => 'Synchronisatie hervat.',
+    'sync_queued' => 'Synchronisatie in wachtrij geplaatst. Volg deze onder Activiteit.',
+    'cannot_sync' => 'Deze verbinding kan niet synchroniseren totdat de test is geslaagd en de verbinding niet gepauzeerd is.',
+    'account_taken' => 'Dit ShipStation-account is al verbonden.',
+    'key_and_secret' => 'Voer zowel de API-sleutel als het API secret in om ze te wijzigen.',
+    'prefix_locked' => 'Het voorvoegsel van de bestelsleutel kan niet meer worden gewijzigd nadat er bestellingen zijn gepusht: ShipStation vindt ze daarmee terug.',
+    'order_not_found' => 'Er is geen bestelling met dit nummer.',
+    'push_queued' => 'Bestelling :number in wachtrij geplaatst voor ShipStation.',
+    'nothing_to_confirm' => 'Er is geen suggestie om te bevestigen.',
+    'mapping_confirmed' => 'Koppeling bevestigd.',
+    'mapping_linked' => 'Koppeling opgeslagen.',
+    'mapping_taken' => 'Dat magazijn is al gekoppeld aan een ander ShipStation-record van dit type.',
+    'unknown_warehouse' => 'Kies een van uw magazijnen.',
+    'cannot_link' => 'Bestellingen en zendingen worden gekoppeld wanneer ze worden gesynchroniseerd.',
+    'mapping_reset' => 'Koppeling gewist.',
+    'cannot_reset' => 'Koppelingen van bestellingen en zendingen kunnen niet worden gewist.',
+    'resync_queued' => 'Opnieuw synchroniseren in wachtrij geplaatst.',
+    'cannot_resync' => 'Alleen gepushte bestellingen en vastgelegde zendingen kunnen opnieuw worden gesynchroniseerd.',
+    'retry_queued' => 'Nieuwe poging in wachtrij geplaatst.',
+    'dismissed' => 'Genegeerd.',
+];

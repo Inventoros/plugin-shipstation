@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'connection_saved' => 'Compte ShipStation enregistré. Test de la connexion en arrière-plan.',
+    'connection_updated' => 'Paramètres de connexion enregistrés.',
+    'connection_removed' => 'Compte ShipStation déconnecté. Son webhook est en cours de suppression ; les commandes et expéditions dans Inventoros sont conservées.',
+    'test_queued' => 'Test de connexion mis en file d\'attente.',
+    'resumed' => 'Synchronisation reprise.',
+    'sync_queued' => 'Synchronisation mise en file d\'attente. Suivez-la dans Activité.',
+    'cannot_sync' => 'Cette connexion ne peut pas se synchroniser avant que son test ne réussisse et qu\'elle ne soit plus en pause.',
+    'account_taken' => 'Ce compte ShipStation est déjà connecté.',
+    'key_and_secret' => 'Saisissez la clé API et le secret API pour les modifier.',
+    'prefix_locked' => 'Le préfixe de clé de commande ne peut plus changer une fois des commandes envoyées : ShipStation les retrouve grâce à lui.',
+    'order_not_found' => 'Aucune commande ne porte ce numéro.',
+    'push_queued' => 'Commande :number mise en file d\'attente pour ShipStation.',
+    'nothing_to_confirm' => 'Il n\'y a aucune suggestion à confirmer.',
+    'mapping_confirmed' => 'Correspondance confirmée.',
+    'mapping_linked' => 'Correspondance enregistrée.',
+    'mapping_taken' => 'Cet entrepôt est déjà associé à un autre enregistrement ShipStation de ce type.',
+    'unknown_warehouse' => 'Choisissez un de vos entrepôts.',
+    'cannot_link' => 'Les commandes et les expéditions sont associées lors de leur synchronisation.',
+    'mapping_reset' => 'Correspondance effacée.',
+    'cannot_reset' => 'Les correspondances de commande et d\'expédition ne peuvent pas être effacées.',
+    'resync_queued' => 'Resynchronisation mise en file d\'attente.',
+    'cannot_resync' => 'Seules les commandes envoyées et les expéditions enregistrées peuvent être resynchronisées.',
+    'retry_queued' => 'Nouvelle tentative mise en file d\'attente.',
+    'dismissed' => 'Ignoré.',
+];

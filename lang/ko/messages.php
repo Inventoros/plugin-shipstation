@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'connection_saved' => 'ShipStation 계정이 저장되었습니다. 백그라운드에서 연결을 테스트하는 중입니다.',
+    'connection_updated' => '연결 설정이 저장되었습니다.',
+    'connection_removed' => 'ShipStation 계정 연결이 해제되었습니다. 웹훅을 제거하는 중이며, Inventoros의 주문과 배송은 유지됩니다.',
+    'test_queued' => '연결 테스트가 대기열에 추가되었습니다.',
+    'resumed' => '동기화가 재개되었습니다.',
+    'sync_queued' => '동기화가 대기열에 추가되었습니다. 활동에서 확인하세요.',
+    'cannot_sync' => '이 연결은 테스트를 통과하고 일시 중지가 해제될 때까지 동기화할 수 없습니다.',
+    'account_taken' => '이 ShipStation 계정은 이미 연결되어 있습니다.',
+    'key_and_secret' => '변경하려면 API 키와 API 시크릿을 모두 입력하세요.',
+    'prefix_locked' => '주문을 전송한 후에는 주문 키 접두사를 변경할 수 없습니다. ShipStation이 이 접두사로 주문을 찾습니다.',
+    'order_not_found' => '이 번호의 주문이 없습니다.',
+    'push_queued' => '주문 :number 건이 ShipStation 전송 대기열에 추가되었습니다.',
+    'nothing_to_confirm' => '확정할 제안이 없습니다.',
+    'mapping_confirmed' => '매핑이 확정되었습니다.',
+    'mapping_linked' => '매핑이 저장되었습니다.',
+    'mapping_taken' => '해당 창고는 이미 같은 종류의 다른 ShipStation 레코드에 매핑되어 있습니다.',
+    'unknown_warehouse' => '창고 중 하나를 선택하세요.',
+    'cannot_link' => '주문과 배송은 동기화될 때 연결됩니다.',
+    'mapping_reset' => '매핑이 지워졌습니다.',
+    'cannot_reset' => '주문 및 배송 매핑은 지울 수 없습니다.',
+    'resync_queued' => '다시 동기화가 대기열에 추가되었습니다.',
+    'cannot_resync' => '전송된 주문과 기록된 배송만 다시 동기화할 수 있습니다.',
+    'retry_queued' => '재시도가 대기열에 추가되었습니다.',
+    'dismissed' => '닫았습니다.',
+];

@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'connection_saved' => 'Conta da ShipStation salva. Testando a conexão em segundo plano.',
+    'connection_updated' => 'Configurações de conexão salvas.',
+    'connection_removed' => 'Conta da ShipStation desconectada. O webhook está sendo removido; pedidos e remessas no Inventoros são mantidos.',
+    'test_queued' => 'Teste de conexão colocado na fila.',
+    'resumed' => 'Sincronização retomada.',
+    'sync_queued' => 'Sincronização colocada na fila. Acompanhe em Atividade.',
+    'cannot_sync' => 'Esta conexão não pode sincronizar até que seu teste passe e ela não esteja pausada.',
+    'account_taken' => 'Esta conta da ShipStation já está conectada.',
+    'key_and_secret' => 'Informe a chave de API e o segredo de API para alterá-los.',
+    'prefix_locked' => 'O prefixo da chave do pedido não pode ser alterado depois que pedidos foram enviados: a ShipStation os encontra por ele.',
+    'order_not_found' => 'Nenhum pedido tem este número.',
+    'push_queued' => 'Pedido :number colocado na fila para a ShipStation.',
+    'nothing_to_confirm' => 'Não há sugestão para confirmar.',
+    'mapping_confirmed' => 'Mapeamento confirmado.',
+    'mapping_linked' => 'Mapeamento salvo.',
+    'mapping_taken' => 'Esse armazém já está mapeado para outro registro da ShipStation deste tipo.',
+    'unknown_warehouse' => 'Escolha um dos seus armazéns.',
+    'cannot_link' => 'Pedidos e remessas são vinculados quando são sincronizados.',
+    'mapping_reset' => 'Mapeamento limpo.',
+    'cannot_reset' => 'Os mapeamentos de pedidos e remessas não podem ser limpos.',
+    'resync_queued' => 'Ressincronização colocada na fila.',
+    'cannot_resync' => 'Somente pedidos enviados e remessas registradas podem ser ressincronizados.',
+    'retry_queued' => 'Nova tentativa colocada na fila.',
+    'dismissed' => 'Descartado.',
+];

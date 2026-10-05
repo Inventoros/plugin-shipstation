@@ -1,0 +1,239 @@
+{
+    "menu": {
+        "shipstation": "ShipStation"
+    },
+    "permissions": {
+        "view": {
+            "label": "ShipStation同期を表示",
+            "description": "ShipStationの接続、同期の状態、マッピング、履歴、エラーを表示します"
+        },
+        "manage": {
+            "label": "ShipStation同期を管理",
+            "description": "ShipStationアカウントの接続、同期設定とマッピングの変更、注文のプッシュ、同期の開始、失敗した処理の再試行を行います"
+        }
+    },
+    "nav": {
+        "overview": "アカウント",
+        "mappings": "マッピング",
+        "activity": "アクティビティ"
+    },
+    "overview": {
+        "title": "ShipStation",
+        "description": "出荷準備ができた注文をShipStationに送信し、ShipStationの出荷と追跡情報を取り込みます。すべてバックグラウンドで実行されるため、InventorosがShipStationの応答を待つことはありません。",
+        "empty": "まだShipStationアカウントが接続されていません。",
+        "emptyReadOnly": "まだShipStationアカウントが接続されていません。ShipStationを管理できる人にアカウントの接続を依頼してください。",
+        "connect": "ShipStationアカウントを接続",
+        "connectAnother": "別のアカウントを接続",
+        "setupHint": "ShipStationでSettings、Account、API Settingsの順に開き、APIキーとAPIシークレットを生成してください。両方をここに貼り付けます。暗号化して保存され、二度と表示されません。",
+        "stores": "有効なストア {count}件",
+        "trigger": "注文のプッシュ: {trigger}",
+        "unmapped": "ShipStationのストアまたは倉庫 {count}件がまだマッピングされていません。",
+        "mapNow": "マッピングする"
+    },
+    "form": {
+        "name": "名前",
+        "namePlaceholder": "メインアカウント",
+        "apiKey": "APIキー",
+        "apiKeyHint": "ShipStationのSettings、Account、API Settingsで確認できます。",
+        "apiSecret": "APIシークレット",
+        "apiSecretHint": "ShipStationでAPIキーの横に表示されています。",
+        "keepSecret": "保存済みの値を保持するには空のままにしてください。",
+        "trigger": "注文をShipStationに送るタイミング",
+        "triggers": {
+            "processing": "承認されて処理中になったとき",
+            "approved": "承認されたらすぐに",
+            "manual": "誰かがプッシュしたときのみ"
+        },
+        "orders": "注文",
+        "pushCancellations": "注文がキャンセルまたは削除されたら、ShipStationの注文をキャンセルする",
+        "pushShipped": "Inventorosから出荷されたら、ShipStationで出荷済みにする",
+        "onlyMappedWarehouses": "ShipStationの倉庫にマッピングされた倉庫の注文のみ送信する",
+        "shipments": "出荷",
+        "importShipments": "ShipStationの出荷と追跡情報をInventorosに記録する",
+        "notifyCustomer": "Inventorosからも顧客にメールを送る（通常はShipStationが送信します）",
+        "shipmentsSince": "次の日付以降に出荷されたものを読み込む",
+        "orderKeyPrefix": "注文キーのプレフィックス",
+        "orderKeyPrefixHint": "任意。2つのInventorosで1つのShipStationアカウントを共有する場合にのみ必要です。注文の送信後は変更できません。",
+        "save": "保存",
+        "saveAndTest": "保存してテスト",
+        "cancel": "キャンセル"
+    },
+    "connection": {
+        "test": "接続をテスト",
+        "edit": "設定",
+        "disconnect": "接続を解除",
+        "confirmDisconnect": "{name}の接続を解除しますか。WebhookはShipStationから削除され、マッピングと履歴も削除されます。Inventoros内の注文と出荷は保持されます。",
+        "resume": "同期を再開",
+        "pausedUntil": "失敗が繰り返されたため、同期は{time}まで一時停止しています。",
+        "lastError": "直前のエラー",
+        "webhookUrl": "Webhookアドレス",
+        "webhooksRegistered": "SHIP_NOTIFY Webhook登録済み",
+        "webhooksPending": "接続テストに成功すると、Webhookが登録されます。",
+        "webhooksMissing": "ShipStationは公開されたhttpsアドレスにしか接続できないため、Webhookは登録されませんでした。出荷は引き続き15分ごとに読み込まれます。",
+        "credentials": "認証情報",
+        "credentialsSet": "APIキーとシークレットを保存済み",
+        "credentialsMissing": "認証情報がありません",
+        "sync": "同期",
+        "initialSync": "完全同期を実行",
+        "resync": "{resource}を同期",
+        "lastTested": "前回のテスト {time}",
+        "pushOrder": "今すぐ注文をプッシュ",
+        "orderNumber": "注文番号",
+        "push": "プッシュ",
+        "pushOrderHint": "承認済みであれば、送信タイミングの設定にかかわらず送信します。"
+    },
+    "resources": {
+        "all": "すべて",
+        "stores": "ストアと倉庫",
+        "orders": "未処理の注文",
+        "shipments": "出荷"
+    },
+    "health": {
+        "lastSync": "前回の同期",
+        "never": "なし",
+        "pushed": "送信済みの注文",
+        "pushedHint": "ShipStation内の注文",
+        "shipments": "記録済みの出荷",
+        "shipmentsHint": "ShipStationから",
+        "queue": "待機中の処理",
+        "queueHint": "Webhook {inbox}件、プッシュ {outbox}件、実行中 {running}件",
+        "errorRate": "エラー率（24時間）",
+        "errorRateHint": "{total}件中{failed}件",
+        "failed": "失敗した項目",
+        "failedHint": "アクティビティから再試行してください"
+    },
+    "states": {
+        "healthy": "正常",
+        "degraded": "最近エラーあり",
+        "paused": "一時停止中",
+        "error": "エラー",
+        "disconnected": "接続解除中",
+        "pending": "テスト中"
+    },
+    "triggers": {
+        "processing": "承認済みで処理中",
+        "approved": "承認後すぐ",
+        "manual": "手動",
+        "schedule": "スケジュール",
+        "user": "ユーザー",
+        "webhook": "Webhook",
+        "hook": "注文の変更",
+        "retry": "再試行"
+    },
+    "types": {
+        "initial": "完全同期",
+        "incremental": "差分",
+        "manual": "手動",
+        "push": "プッシュ",
+        "webhook": "Webhook"
+    },
+    "mappings": {
+        "title": "マッピング",
+        "description": "どのShipStationレコードがどのInventorosレコードに対応するか。送信済みの注文、記録済みの出荷、Inventorosの倉庫が使用するストアと出荷元倉庫を確認できます。",
+        "account": "アカウント",
+        "orders": "注文",
+        "shipments": "出荷",
+        "stores": "ストア",
+        "warehouses": "出荷元倉庫",
+        "hints": {
+            "order": "ShipStationに送信された注文です。再度プッシュすると、現在の明細と住所が送信されます。",
+            "shipment": "Inventorosの注文に記録されたShipStationの出荷です。ShipStationから何度報告されても、記録されるのは1回だけです。",
+            "store": "倉庫からの注文は、その倉庫にマッピングされたストアに送られます。それ以外の注文はデフォルトのストアに送られます。",
+            "warehouse": "各Inventoros倉庫は、マッピングされたShipStation倉庫から出荷します。"
+        },
+        "search": "名前、番号、IDで検索",
+        "all": "すべて",
+        "shipstation": "ShipStation",
+        "inventoros": "Inventoros",
+        "status": "ステータス",
+        "actions": "操作",
+        "confirm": "確定",
+        "warehouse": "倉庫",
+        "defaultStore": "デフォルトのストア",
+        "ssDefault": "ShipStationのデフォルト",
+        "orderKey": "キー",
+        "ssOrder": "注文 {id}",
+        "shipmentCount": "出荷 {count}件",
+        "shipmentNumber": "出荷 #{id}",
+        "save": "保存",
+        "reset": "解除",
+        "repush": "再プッシュ",
+        "refetch": "再取得",
+        "none": "未リンク",
+        "empty": {
+            "order": "まだ送信された注文はありません。注文は出荷準備ができると送信されます。",
+            "shipment": "まだ記録された出荷はありません。",
+            "store": "ここには何もありません。アカウントページからストアと倉庫を同期してください。",
+            "warehouse": "ここには何もありません。アカウントページからストアと倉庫を同期してください。"
+        },
+        "noStore": "先にShipStationアカウントを接続してください。",
+        "previous": "前へ",
+        "next": "次へ",
+        "page": "{pages}ページ中{page}ページ目"
+    },
+    "statuses": {
+        "mapped": "マッピング済み",
+        "suggested": "候補",
+        "unmatched": "未マッチ",
+        "conflict": "競合",
+        "ignored": "スキップ",
+        "pending": "未マッピング"
+    },
+    "ssStatus": {
+        "awaiting_payment": "支払い待ち",
+        "awaiting_shipment": "出荷待ち",
+        "pending_fulfillment": "フルフィルメント保留中",
+        "on_hold": "保留中",
+        "shipped": "出荷済み",
+        "cancelled": "キャンセル済み"
+    },
+    "activity": {
+        "title": "同期アクティビティ",
+        "description": "すべてのプッシュ、Webhook、同期について、変更内容と失敗した内容を確認できます。",
+        "runs": "同期履歴",
+        "errors": "エラーと警告",
+        "failed": "失敗した項目",
+        "when": "日時",
+        "type": "種類",
+        "resource": "対象",
+        "trigger": "開始者",
+        "result": "結果",
+        "counts": "件数",
+        "countsValue": "読み込み{processed}件、作成{created}件、更新{updated}件、スキップ{skipped}件、失敗{failed}件",
+        "message": "メッセージ",
+        "details": "詳細",
+        "hideDetails": "詳細を隠す",
+        "kind": "処理",
+        "reference": "対象情報",
+        "error": "エラー",
+        "attempts": "試行回数",
+        "retry": "再試行",
+        "dismiss": "閉じる",
+        "noRuns": "同期履歴はまだありません。",
+        "noErrors": "エラーや警告はありません。",
+        "noFailed": "再試行待ちの項目はありません。",
+        "runLog": "この実行のログ"
+    },
+    "kinds": {
+        "push_order": "注文のプッシュ",
+        "push_orders": "注文の一括プッシュ",
+        "import_shipments": "出荷の取り込み",
+        "process_webhook": "Webhook",
+        "run_sync": "同期",
+        "register_webhooks": "Webhook登録",
+        "disconnect": "接続解除",
+        "test_connection": "接続テスト"
+    },
+    "runStatus": {
+        "queued": "待機中",
+        "running": "実行中",
+        "succeeded": "成功",
+        "partial": "一部失敗",
+        "failed": "失敗"
+    },
+    "levels": {
+        "info": "情報",
+        "warning": "警告",
+        "error": "エラー"
+    }
+}

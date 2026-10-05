@@ -1,0 +1,239 @@
+{
+    "menu": {
+        "shipstation": "ShipStation"
+    },
+    "permissions": {
+        "view": {
+            "label": "Ver la sincronización de ShipStation",
+            "description": "Ver las conexiones de ShipStation, el estado de la sincronización, las asignaciones, el historial y los errores"
+        },
+        "manage": {
+            "label": "Administrar la sincronización de ShipStation",
+            "description": "Conectar cuentas de ShipStation, cambiar los ajustes de sincronización y las asignaciones, enviar pedidos, iniciar sincronizaciones y reintentar el trabajo fallido"
+        }
+    },
+    "nav": {
+        "overview": "Cuentas",
+        "mappings": "Asignaciones",
+        "activity": "Actividad"
+    },
+    "overview": {
+        "title": "ShipStation",
+        "description": "Envíe a ShipStation los pedidos listos para enviar y traiga de vuelta sus envíos y su seguimiento. Todo se ejecuta en segundo plano, de modo que Inventoros nunca espera a ShipStation.",
+        "empty": "Todavía no hay ninguna cuenta de ShipStation conectada.",
+        "emptyReadOnly": "Todavía no hay ninguna cuenta de ShipStation conectada. Pida a alguien que pueda administrar ShipStation que conecte una.",
+        "connect": "Conectar una cuenta de ShipStation",
+        "connectAnother": "Conectar otra cuenta",
+        "setupHint": "En ShipStation, abra Settings, luego Account y luego API Settings, y genere una clave y un secreto de API. Pegue ambos aquí. Se guardan cifrados y no se vuelven a mostrar.",
+        "stores": "{count} tienda(s) activa(s)",
+        "trigger": "Envía pedidos: {trigger}",
+        "unmapped": "{count} tienda(s) o almacén(es) de ShipStation aún no están asignados.",
+        "mapNow": "Asignarlos"
+    },
+    "form": {
+        "name": "Nombre",
+        "namePlaceholder": "Cuenta principal",
+        "apiKey": "Clave de API",
+        "apiKeyHint": "En ShipStation: Settings, Account, API Settings.",
+        "apiSecret": "Secreto de API",
+        "apiSecretHint": "Se muestra junto a la clave de API en ShipStation.",
+        "keepSecret": "Déjelo en blanco para conservar el valor guardado.",
+        "trigger": "Cuándo se envía un pedido a ShipStation",
+        "triggers": {
+            "processing": "Cuando se aprueba y está en proceso",
+            "approved": "En cuanto se aprueba",
+            "manual": "Solo cuando alguien lo envía"
+        },
+        "orders": "Pedidos",
+        "pushCancellations": "Cancelar el pedido de ShipStation cuando el pedido se cancele o se elimine",
+        "pushShipped": "Marcarlo como enviado en ShipStation cuando se envíe desde Inventoros",
+        "onlyMappedWarehouses": "Enviar solo pedidos de almacenes asignados a un almacén de ShipStation",
+        "shipments": "Envíos",
+        "importShipments": "Registrar los envíos y el seguimiento de ShipStation en Inventoros",
+        "notifyCustomer": "Enviar también un correo al cliente desde Inventoros (normalmente lo hace ShipStation)",
+        "shipmentsSince": "Leer los envíos realizados a partir de",
+        "orderKeyPrefix": "Prefijo de clave de pedido",
+        "orderKeyPrefixHint": "Opcional. Solo es necesario cuando dos instalaciones de Inventoros comparten una cuenta de ShipStation. No se puede cambiar una vez enviados los pedidos.",
+        "save": "Guardar",
+        "saveAndTest": "Guardar y probar",
+        "cancel": "Cancelar"
+    },
+    "connection": {
+        "test": "Probar conexión",
+        "edit": "Ajustes",
+        "disconnect": "Desconectar",
+        "confirmDisconnect": "¿Desconectar {name}? Su webhook se elimina de ShipStation y se eliminan sus asignaciones e historial. Los pedidos y envíos en Inventoros se conservan.",
+        "resume": "Reanudar sincronización",
+        "pausedUntil": "La sincronización está en pausa por fallos repetidos hasta {time}.",
+        "lastError": "Último error",
+        "webhookUrl": "Dirección del webhook",
+        "webhooksRegistered": "Webhook SHIP_NOTIFY suscrito",
+        "webhooksPending": "El webhook se suscribe cuando se supera la prueba de conexión.",
+        "webhooksMissing": "ShipStation solo puede llamar a una dirección https pública, así que no se suscribió ningún webhook. Los envíos se siguen leyendo cada 15 minutos.",
+        "credentials": "Credenciales",
+        "credentialsSet": "Clave y secreto de API guardados",
+        "credentialsMissing": "Faltan credenciales",
+        "sync": "Sincronización",
+        "initialSync": "Ejecutar sincronización completa",
+        "resync": "Sincronizar {resource}",
+        "lastTested": "Última prueba {time}",
+        "pushOrder": "Enviar un pedido ahora",
+        "orderNumber": "Número de pedido",
+        "push": "Enviar",
+        "pushOrderHint": "Lo envía sin importar el ajuste de envío, una vez aprobado."
+    },
+    "resources": {
+        "all": "todo",
+        "stores": "tiendas y almacenes",
+        "orders": "pedidos abiertos",
+        "shipments": "envíos"
+    },
+    "health": {
+        "lastSync": "Última sincronización",
+        "never": "Nunca",
+        "pushed": "Pedidos enviados",
+        "pushedHint": "Pedidos en ShipStation",
+        "shipments": "Envíos registrados",
+        "shipmentsHint": "Desde ShipStation",
+        "queue": "Trabajo en espera",
+        "queueHint": "{inbox} webhook(s), {outbox} envío(s), {running} en curso",
+        "errorRate": "Tasa de error (24 h)",
+        "errorRateHint": "{failed} de {total} ejecuciones",
+        "failed": "Elementos fallidos",
+        "failedHint": "Reinténtelos en Actividad"
+    },
+    "states": {
+        "healthy": "Correcto",
+        "degraded": "Fallos recientes",
+        "paused": "En pausa",
+        "error": "Error",
+        "disconnected": "Desconectando",
+        "pending": "Probando"
+    },
+    "triggers": {
+        "processing": "aprobado y en proceso",
+        "approved": "en cuanto se aprueba",
+        "manual": "a mano",
+        "schedule": "programación",
+        "user": "una persona",
+        "webhook": "webhook",
+        "hook": "cambio de pedido",
+        "retry": "reintento"
+    },
+    "types": {
+        "initial": "Sincronización completa",
+        "incremental": "Incremental",
+        "manual": "Manual",
+        "push": "Envío",
+        "webhook": "Webhook"
+    },
+    "mappings": {
+        "title": "Asignaciones",
+        "description": "Qué registro de ShipStation corresponde a qué registro de Inventoros: pedidos enviados, envíos registrados y las tiendas y almacenes de envío que usan sus almacenes de Inventoros.",
+        "account": "Cuenta",
+        "orders": "Pedidos",
+        "shipments": "Envíos",
+        "stores": "Tiendas",
+        "warehouses": "Almacenes de envío",
+        "hints": {
+            "order": "Pedidos enviados a ShipStation. Vuelva a enviar uno para mandar sus líneas y su dirección actuales.",
+            "shipment": "Envíos de ShipStation registrados en pedidos de Inventoros. Cada uno se registra una sola vez, por muchas veces que ShipStation lo notifique.",
+            "store": "Los pedidos de un almacén van a la tienda asignada a ese almacén; todos los demás pedidos van a la tienda predeterminada.",
+            "warehouse": "Cada almacén de Inventoros envía desde el almacén de ShipStation asignado a él."
+        },
+        "search": "Buscar por nombre, número o id",
+        "all": "Todos",
+        "shipstation": "ShipStation",
+        "inventoros": "Inventoros",
+        "status": "Estado",
+        "actions": "Acciones",
+        "confirm": "Confirmar",
+        "warehouse": "Almacén",
+        "defaultStore": "Tienda predeterminada",
+        "ssDefault": "Predeterminado de ShipStation",
+        "orderKey": "Clave",
+        "ssOrder": "pedido {id}",
+        "shipmentCount": "{count} envío(s)",
+        "shipmentNumber": "envío n.º {id}",
+        "save": "Guardar",
+        "reset": "Quitar",
+        "repush": "Volver a enviar",
+        "refetch": "Volver a obtener",
+        "none": "Sin vincular",
+        "empty": {
+            "order": "Todavía no se ha enviado ningún pedido. Los pedidos se envían cuando están listos para enviarse.",
+            "shipment": "Todavía no se ha registrado ningún envío.",
+            "store": "Aquí no hay nada. Sincronice las tiendas y los almacenes desde la página Cuentas.",
+            "warehouse": "Aquí no hay nada. Sincronice las tiendas y los almacenes desde la página Cuentas."
+        },
+        "noStore": "Conecte primero una cuenta de ShipStation.",
+        "previous": "Anterior",
+        "next": "Siguiente",
+        "page": "Página {page} de {pages}"
+    },
+    "statuses": {
+        "mapped": "Asignado",
+        "suggested": "Sugerido",
+        "unmatched": "Sin coincidencia",
+        "conflict": "Conflicto",
+        "ignored": "Omitido",
+        "pending": "Sin asignar"
+    },
+    "ssStatus": {
+        "awaiting_payment": "pendiente de pago",
+        "awaiting_shipment": "pendiente de envío",
+        "pending_fulfillment": "pendiente de preparación",
+        "on_hold": "en espera",
+        "shipped": "enviado",
+        "cancelled": "cancelado"
+    },
+    "activity": {
+        "title": "Actividad de sincronización",
+        "description": "Cada envío, webhook y sincronización: qué se cambió y qué falló.",
+        "runs": "Historial de sincronización",
+        "errors": "Errores y avisos",
+        "failed": "Elementos fallidos",
+        "when": "Cuándo",
+        "type": "Tipo",
+        "resource": "Qué",
+        "trigger": "Iniciado por",
+        "result": "Resultado",
+        "counts": "Recuentos",
+        "countsValue": "{processed} leídos, {created} creados, {updated} actualizados, {skipped} omitidos, {failed} fallidos",
+        "message": "Mensaje",
+        "details": "Detalles",
+        "hideDetails": "Ocultar detalles",
+        "kind": "Tarea",
+        "reference": "Sobre",
+        "error": "Error",
+        "attempts": "Intentos",
+        "retry": "Reintentar",
+        "dismiss": "Descartar",
+        "noRuns": "Todavía no hay sincronizaciones.",
+        "noErrors": "No hay errores ni avisos.",
+        "noFailed": "No hay nada esperando un reintento.",
+        "runLog": "Registro de esta ejecución"
+    },
+    "kinds": {
+        "push_order": "Envío de pedido",
+        "push_orders": "Envíos de pedidos",
+        "import_shipments": "Importación de envíos",
+        "process_webhook": "Webhook",
+        "run_sync": "Sincronización",
+        "register_webhooks": "Suscripción de webhook",
+        "disconnect": "Desconexión",
+        "test_connection": "Prueba de conexión"
+    },
+    "runStatus": {
+        "queued": "En cola",
+        "running": "En curso",
+        "succeeded": "Completado",
+        "partial": "Parcialmente fallido",
+        "failed": "Fallido"
+    },
+    "levels": {
+        "info": "Información",
+        "warning": "Aviso",
+        "error": "Error"
+    }
+}

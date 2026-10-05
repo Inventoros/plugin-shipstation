@@ -1,0 +1,239 @@
+{
+    "menu": {
+        "shipstation": "ShipStation"
+    },
+    "permissions": {
+        "view": {
+            "label": "查看 ShipStation 同步",
+            "description": "查看 ShipStation 连接、同步状态、映射、历史记录和错误"
+        },
+        "manage": {
+            "label": "管理 ShipStation 同步",
+            "description": "连接 ShipStation 账户、更改同步设置和映射、推送订单、启动同步以及重试失败的工作"
+        }
+    },
+    "nav": {
+        "overview": "账户",
+        "mappings": "映射",
+        "activity": "活动"
+    },
+    "overview": {
+        "title": "ShipStation",
+        "description": "将可发货的订单发送到 ShipStation，并取回其发货记录和物流跟踪信息。所有操作都在后台运行，因此 Inventoros 永远不需要等待 ShipStation。",
+        "empty": "尚未连接任何 ShipStation 账户。",
+        "emptyReadOnly": "尚未连接任何 ShipStation 账户。请让可以管理 ShipStation 的人连接一个账户。",
+        "connect": "连接 ShipStation 账户",
+        "connectAnother": "连接另一个账户",
+        "setupHint": "在 ShipStation 中依次打开 Settings、Account、API Settings，生成 API 密钥和密钥密文，然后将两者都粘贴到此处。它们会加密存储，不会再次显示。",
+        "stores": "{count} 个活跃店铺",
+        "trigger": "推送订单：{trigger}",
+        "unmapped": "有 {count} 个 ShipStation 店铺或仓库尚未映射。",
+        "mapNow": "立即映射"
+    },
+    "form": {
+        "name": "名称",
+        "namePlaceholder": "主账户",
+        "apiKey": "API 密钥",
+        "apiKeyHint": "在 ShipStation 中：Settings、Account、API Settings。",
+        "apiSecret": "API 密钥密文",
+        "apiSecretHint": "在 ShipStation 中显示在 API 密钥旁边。",
+        "keepSecret": "留空以保留已保存的值。",
+        "trigger": "订单何时发送到 ShipStation",
+        "triggers": {
+            "processing": "在已批准并进入处理中时",
+            "approved": "一经批准立即发送",
+            "manual": "仅在有人手动推送时"
+        },
+        "orders": "订单",
+        "pushCancellations": "订单被取消或删除时，同时取消 ShipStation 中的订单",
+        "pushShipped": "订单从 Inventoros 发货时，在 ShipStation 中标记为已发货",
+        "onlyMappedWarehouses": "仅发送来自已映射到 ShipStation 仓库的仓库的订单",
+        "shipments": "发货",
+        "importShipments": "在 Inventoros 中记录 ShipStation 的发货和物流跟踪信息",
+        "notifyCustomer": "同时从 Inventoros 向客户发送电子邮件（ShipStation 通常会发送）",
+        "shipmentsSince": "读取在此日期及之后发货的记录",
+        "orderKeyPrefix": "订单键前缀",
+        "orderKeyPrefixHint": "可选。仅在两个 Inventoros 实例共用一个 ShipStation 账户时需要。订单发送后即不可更改。",
+        "save": "保存",
+        "saveAndTest": "保存并测试",
+        "cancel": "取消"
+    },
+    "connection": {
+        "test": "测试连接",
+        "edit": "设置",
+        "disconnect": "断开连接",
+        "confirmDisconnect": "要断开 {name} 的连接吗？其 webhook 将从 ShipStation 中移除，映射和历史记录将被删除。Inventoros 中的订单和发货记录将被保留。",
+        "resume": "恢复同步",
+        "pausedUntil": "由于反复失败，同步已暂停，直到 {time}。",
+        "lastError": "最近一次错误",
+        "webhookUrl": "Webhook 地址",
+        "webhooksRegistered": "已订阅 SHIP_NOTIFY webhook",
+        "webhooksPending": "连接测试通过后将订阅 webhook。",
+        "webhooksMissing": "ShipStation 只能调用公开的 https 地址，因此未订阅 webhook。发货记录仍会每 15 分钟读取一次。",
+        "credentials": "凭据",
+        "credentialsSet": "API 密钥和密钥密文已保存",
+        "credentialsMissing": "缺少凭据",
+        "sync": "同步",
+        "initialSync": "执行完整同步",
+        "resync": "同步{resource}",
+        "lastTested": "上次测试于 {time}",
+        "pushOrder": "立即推送订单",
+        "orderNumber": "订单号",
+        "push": "推送",
+        "pushOrderHint": "无论触发设置如何，订单一经批准即会发送。"
+    },
+    "resources": {
+        "all": "全部内容",
+        "stores": "店铺和仓库",
+        "orders": "未完成订单",
+        "shipments": "发货记录"
+    },
+    "health": {
+        "lastSync": "上次同步",
+        "never": "从未",
+        "pushed": "已发送订单",
+        "pushedHint": "ShipStation 中的订单",
+        "shipments": "已记录发货",
+        "shipmentsHint": "来自 ShipStation",
+        "queue": "待处理工作",
+        "queueHint": "{inbox} 个 webhook，{outbox} 次推送，{running} 个正在运行",
+        "errorRate": "错误率（24 小时）",
+        "errorRateHint": "{total} 次运行中有 {failed} 次失败",
+        "failed": "失败项目",
+        "failedHint": "请在“活动”中重试"
+    },
+    "states": {
+        "healthy": "正常",
+        "degraded": "近期有失败",
+        "paused": "已暂停",
+        "error": "错误",
+        "disconnected": "正在断开",
+        "pending": "测试中"
+    },
+    "triggers": {
+        "processing": "已批准并进入处理中",
+        "approved": "一经批准",
+        "manual": "手动",
+        "schedule": "计划任务",
+        "user": "用户",
+        "webhook": "webhook",
+        "hook": "订单变更",
+        "retry": "重试"
+    },
+    "types": {
+        "initial": "完整同步",
+        "incremental": "增量",
+        "manual": "手动",
+        "push": "推送",
+        "webhook": "Webhook"
+    },
+    "mappings": {
+        "title": "映射",
+        "description": "哪条 ShipStation 记录对应哪条 Inventoros 记录：已发送的订单、已记录的发货，以及您的 Inventoros 仓库所使用的店铺和发货仓库。",
+        "account": "账户",
+        "orders": "订单",
+        "shipments": "发货",
+        "stores": "店铺",
+        "warehouses": "发货仓库",
+        "hints": {
+            "order": "已发送到 ShipStation 的订单。再次推送可发送其当前的商品行和地址。",
+            "shipment": "记录在 Inventoros 订单上的 ShipStation 发货。无论 ShipStation 报告多少次，每条发货只记录一次。",
+            "store": "来自某个仓库的订单会发送到映射到该仓库的店铺；其他所有订单发送到默认店铺。",
+            "warehouse": "每个 Inventoros 仓库都从映射到它的 ShipStation 仓库发货。"
+        },
+        "search": "按名称、编号或 id 搜索",
+        "all": "全部",
+        "shipstation": "ShipStation",
+        "inventoros": "Inventoros",
+        "status": "状态",
+        "actions": "操作",
+        "confirm": "确认",
+        "warehouse": "仓库",
+        "defaultStore": "默认店铺",
+        "ssDefault": "ShipStation 默认",
+        "orderKey": "键",
+        "ssOrder": "订单 {id}",
+        "shipmentCount": "{count} 条发货",
+        "shipmentNumber": "发货 #{id}",
+        "save": "保存",
+        "reset": "清除",
+        "repush": "重新推送",
+        "refetch": "重新获取",
+        "none": "未关联",
+        "empty": {
+            "order": "尚未发送任何订单。订单在可发货时发送。",
+            "shipment": "尚未记录任何发货。",
+            "store": "这里暂无内容。请在“账户”页面同步店铺和仓库。",
+            "warehouse": "这里暂无内容。请在“账户”页面同步店铺和仓库。"
+        },
+        "noStore": "请先连接一个 ShipStation 账户。",
+        "previous": "上一页",
+        "next": "下一页",
+        "page": "第 {page} 页，共 {pages} 页"
+    },
+    "statuses": {
+        "mapped": "已映射",
+        "suggested": "建议",
+        "unmatched": "未匹配",
+        "conflict": "冲突",
+        "ignored": "已跳过",
+        "pending": "未映射"
+    },
+    "ssStatus": {
+        "awaiting_payment": "等待付款",
+        "awaiting_shipment": "等待发货",
+        "pending_fulfillment": "等待履约",
+        "on_hold": "已搁置",
+        "shipped": "已发货",
+        "cancelled": "已取消"
+    },
+    "activity": {
+        "title": "同步活动",
+        "description": "每一次推送、webhook 和同步：发生了什么更改，以及哪些失败了。",
+        "runs": "同步历史",
+        "errors": "错误和警告",
+        "failed": "失败项目",
+        "when": "时间",
+        "type": "类型",
+        "resource": "内容",
+        "trigger": "发起方",
+        "result": "结果",
+        "counts": "统计",
+        "countsValue": "读取 {processed} 项，创建 {created} 项，更新 {updated} 项，跳过 {skipped} 项，失败 {failed} 项",
+        "message": "消息",
+        "details": "详情",
+        "hideDetails": "隐藏详情",
+        "kind": "任务",
+        "reference": "相关对象",
+        "error": "错误",
+        "attempts": "尝试次数",
+        "retry": "重试",
+        "dismiss": "忽略",
+        "noRuns": "尚无同步记录。",
+        "noErrors": "没有错误或警告。",
+        "noFailed": "没有待重试的项目。",
+        "runLog": "本次运行的日志"
+    },
+    "kinds": {
+        "push_order": "订单推送",
+        "push_orders": "批量订单推送",
+        "import_shipments": "发货导入",
+        "process_webhook": "Webhook",
+        "run_sync": "同步",
+        "register_webhooks": "Webhook 订阅",
+        "disconnect": "断开连接",
+        "test_connection": "连接测试"
+    },
+    "runStatus": {
+        "queued": "已排队",
+        "running": "正在运行",
+        "succeeded": "成功",
+        "partial": "部分失败",
+        "failed": "失败"
+    },
+    "levels": {
+        "info": "信息",
+        "warning": "警告",
+        "error": "错误"
+    }
+}

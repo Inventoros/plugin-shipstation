@@ -1,0 +1,239 @@
+{
+    "menu": {
+        "shipstation": "ShipStation"
+    },
+    "permissions": {
+        "view": {
+            "label": "ShipStation 동기화 보기",
+            "description": "ShipStation 연결, 동기화 상태, 매핑, 기록, 오류를 볼 수 있습니다"
+        },
+        "manage": {
+            "label": "ShipStation 동기화 관리",
+            "description": "ShipStation 계정 연결, 동기화 설정 및 매핑 변경, 주문 전송, 동기화 시작, 실패한 작업 재시도를 할 수 있습니다"
+        }
+    },
+    "nav": {
+        "overview": "계정",
+        "mappings": "매핑",
+        "activity": "활동"
+    },
+    "overview": {
+        "title": "ShipStation",
+        "description": "출고 준비가 된 주문을 ShipStation으로 보내고 ShipStation의 배송과 추적 정보를 다시 가져옵니다. 모든 작업은 백그라운드에서 실행되므로 Inventoros는 ShipStation을 기다리지 않습니다.",
+        "empty": "아직 연결된 ShipStation 계정이 없습니다.",
+        "emptyReadOnly": "아직 연결된 ShipStation 계정이 없습니다. ShipStation을 관리할 수 있는 사람에게 계정 연결을 요청하세요.",
+        "connect": "ShipStation 계정 연결",
+        "connectAnother": "다른 계정 연결",
+        "setupHint": "ShipStation에서 Settings, Account, API Settings를 차례로 열고 API 키와 API 시크릿을 생성하세요. 둘 다 여기에 붙여넣으세요. 암호화되어 저장되며 다시 표시되지 않습니다.",
+        "stores": "활성 스토어 {count}개",
+        "trigger": "주문 전송: {trigger}",
+        "unmapped": "ShipStation 스토어 또는 창고 {count}개가 아직 매핑되지 않았습니다.",
+        "mapNow": "매핑하기"
+    },
+    "form": {
+        "name": "이름",
+        "namePlaceholder": "메인 계정",
+        "apiKey": "API 키",
+        "apiKeyHint": "ShipStation의 Settings, Account, API Settings에서 확인할 수 있습니다.",
+        "apiSecret": "API 시크릿",
+        "apiSecretHint": "ShipStation에서 API 키 옆에 표시됩니다.",
+        "keepSecret": "저장된 값을 유지하려면 비워 두세요.",
+        "trigger": "주문을 ShipStation으로 보내는 시점",
+        "triggers": {
+            "processing": "승인되어 처리 중일 때",
+            "approved": "승인되는 즉시",
+            "manual": "누군가 직접 전송할 때만"
+        },
+        "orders": "주문",
+        "pushCancellations": "주문이 취소되거나 삭제되면 ShipStation 주문 취소",
+        "pushShipped": "Inventoros에서 출고되면 ShipStation에서 배송됨으로 표시",
+        "onlyMappedWarehouses": "ShipStation 창고에 매핑된 창고의 주문만 전송",
+        "shipments": "배송",
+        "importShipments": "ShipStation 배송 및 추적 정보를 Inventoros에 기록",
+        "notifyCustomer": "Inventoros에서도 고객에게 이메일 보내기(보통 ShipStation이 보냅니다)",
+        "shipmentsSince": "다음 날짜 이후 발송된 배송 읽기",
+        "orderKeyPrefix": "주문 키 접두사",
+        "orderKeyPrefixHint": "선택 사항입니다. 두 개의 Inventoros 설치가 하나의 ShipStation 계정을 공유할 때만 필요합니다. 주문을 보낸 후에는 변경할 수 없습니다.",
+        "save": "저장",
+        "saveAndTest": "저장 후 테스트",
+        "cancel": "취소"
+    },
+    "connection": {
+        "test": "연결 테스트",
+        "edit": "설정",
+        "disconnect": "연결 해제",
+        "confirmDisconnect": "{name}의 연결을 해제할까요? ShipStation에서 웹훅이 제거되고 매핑과 기록이 삭제됩니다. Inventoros의 주문과 배송은 유지됩니다.",
+        "resume": "동기화 재개",
+        "pausedUntil": "반복된 실패로 인해 동기화가 {time}까지 일시 중지되었습니다.",
+        "lastError": "마지막 오류",
+        "webhookUrl": "웹훅 주소",
+        "webhooksRegistered": "SHIP_NOTIFY 웹훅 구독됨",
+        "webhooksPending": "연결 테스트를 통과하면 웹훅이 구독됩니다.",
+        "webhooksMissing": "ShipStation은 공개 https 주소만 호출할 수 있어 웹훅을 구독하지 않았습니다. 배송 정보는 15분마다 계속 읽어옵니다.",
+        "credentials": "자격 증명",
+        "credentialsSet": "API 키와 시크릿이 저장됨",
+        "credentialsMissing": "자격 증명 누락",
+        "sync": "동기화",
+        "initialSync": "전체 동기화 실행",
+        "resync": "{resource} 동기화",
+        "lastTested": "마지막 테스트 {time}",
+        "pushOrder": "지금 주문 전송",
+        "orderNumber": "주문 번호",
+        "push": "전송",
+        "pushOrderHint": "승인된 주문이면 전송 시점 설정과 관계없이 보냅니다."
+    },
+    "resources": {
+        "all": "전체",
+        "stores": "스토어 및 창고",
+        "orders": "미처리 주문",
+        "shipments": "배송"
+    },
+    "health": {
+        "lastSync": "마지막 동기화",
+        "never": "없음",
+        "pushed": "보낸 주문",
+        "pushedHint": "ShipStation의 주문",
+        "shipments": "기록된 배송",
+        "shipmentsHint": "ShipStation에서",
+        "queue": "대기 중인 작업",
+        "queueHint": "웹훅 {inbox}건, 전송 {outbox}건, 실행 중 {running}건",
+        "errorRate": "오류율(24시간)",
+        "errorRateHint": "{total}건 중 {failed}건",
+        "failed": "실패한 항목",
+        "failedHint": "활동에서 다시 시도하세요"
+    },
+    "states": {
+        "healthy": "정상",
+        "degraded": "최근 실패 있음",
+        "paused": "일시 중지됨",
+        "error": "오류",
+        "disconnected": "연결 해제 중",
+        "pending": "테스트 중"
+    },
+    "triggers": {
+        "processing": "승인 후 처리 중",
+        "approved": "승인 즉시",
+        "manual": "수동",
+        "schedule": "예약",
+        "user": "사용자",
+        "webhook": "웹훅",
+        "hook": "주문 변경",
+        "retry": "재시도"
+    },
+    "types": {
+        "initial": "전체 동기화",
+        "incremental": "증분",
+        "manual": "수동",
+        "push": "전송",
+        "webhook": "웹훅"
+    },
+    "mappings": {
+        "title": "매핑",
+        "description": "어떤 ShipStation 레코드가 어떤 Inventoros 레코드에 대응하는지 나타냅니다. 보낸 주문, 기록된 배송, 그리고 Inventoros 창고가 사용하는 스토어와 출고 창고를 보여줍니다.",
+        "account": "계정",
+        "orders": "주문",
+        "shipments": "배송",
+        "stores": "스토어",
+        "warehouses": "출고 창고",
+        "hints": {
+            "order": "ShipStation으로 보낸 주문입니다. 다시 전송하면 현재 품목과 주소를 보냅니다.",
+            "shipment": "Inventoros 주문에 기록된 ShipStation 배송입니다. ShipStation이 몇 번을 보고하든 각 배송은 한 번만 기록됩니다.",
+            "store": "창고의 주문은 해당 창고에 매핑된 스토어로 가고, 나머지 주문은 모두 기본 스토어로 갑니다.",
+            "warehouse": "각 Inventoros 창고는 매핑된 ShipStation 창고에서 출고합니다."
+        },
+        "search": "이름, 번호 또는 ID로 검색",
+        "all": "전체",
+        "shipstation": "ShipStation",
+        "inventoros": "Inventoros",
+        "status": "상태",
+        "actions": "작업",
+        "confirm": "확정",
+        "warehouse": "창고",
+        "defaultStore": "기본 스토어",
+        "ssDefault": "ShipStation 기본값",
+        "orderKey": "키",
+        "ssOrder": "주문 {id}",
+        "shipmentCount": "배송 {count}건",
+        "shipmentNumber": "배송 #{id}",
+        "save": "저장",
+        "reset": "지우기",
+        "repush": "다시 전송",
+        "refetch": "다시 가져오기",
+        "none": "연결되지 않음",
+        "empty": {
+            "order": "아직 보낸 주문이 없습니다. 주문은 출고 준비가 되면 전송됩니다.",
+            "shipment": "아직 기록된 배송이 없습니다.",
+            "store": "표시할 항목이 없습니다. 계정 페이지에서 스토어와 창고를 동기화하세요.",
+            "warehouse": "표시할 항목이 없습니다. 계정 페이지에서 스토어와 창고를 동기화하세요."
+        },
+        "noStore": "먼저 ShipStation 계정을 연결하세요.",
+        "previous": "이전",
+        "next": "다음",
+        "page": "{pages}페이지 중 {page}페이지"
+    },
+    "statuses": {
+        "mapped": "매핑됨",
+        "suggested": "제안됨",
+        "unmatched": "매칭되지 않음",
+        "conflict": "충돌",
+        "ignored": "건너뜀",
+        "pending": "매핑되지 않음"
+    },
+    "ssStatus": {
+        "awaiting_payment": "결제 대기",
+        "awaiting_shipment": "배송 대기",
+        "pending_fulfillment": "처리 대기",
+        "on_hold": "보류",
+        "shipped": "배송됨",
+        "cancelled": "취소됨"
+    },
+    "activity": {
+        "title": "동기화 활동",
+        "description": "모든 전송, 웹훅, 동기화에 대해 변경된 내용과 실패한 내용을 보여줍니다.",
+        "runs": "동기화 기록",
+        "errors": "오류 및 경고",
+        "failed": "실패한 항목",
+        "when": "시간",
+        "type": "유형",
+        "resource": "대상",
+        "trigger": "시작자",
+        "result": "결과",
+        "counts": "건수",
+        "countsValue": "읽음 {processed}건, 생성 {created}건, 업데이트 {updated}건, 건너뜀 {skipped}건, 실패 {failed}건",
+        "message": "메시지",
+        "details": "세부정보",
+        "hideDetails": "세부정보 숨기기",
+        "kind": "작업",
+        "reference": "관련 항목",
+        "error": "오류",
+        "attempts": "시도 횟수",
+        "retry": "다시 시도",
+        "dismiss": "닫기",
+        "noRuns": "아직 동기화 기록이 없습니다.",
+        "noErrors": "오류나 경고가 없습니다.",
+        "noFailed": "다시 시도할 항목이 없습니다.",
+        "runLog": "이 실행의 로그"
+    },
+    "kinds": {
+        "push_order": "주문 전송",
+        "push_orders": "주문 일괄 전송",
+        "import_shipments": "배송 가져오기",
+        "process_webhook": "웹훅",
+        "run_sync": "동기화",
+        "register_webhooks": "웹훅 구독",
+        "disconnect": "연결 해제",
+        "test_connection": "연결 테스트"
+    },
+    "runStatus": {
+        "queued": "대기 중",
+        "running": "실행 중",
+        "succeeded": "성공",
+        "partial": "부분 실패",
+        "failed": "실패"
+    },
+    "levels": {
+        "info": "정보",
+        "warning": "경고",
+        "error": "오류"
+    }
+}

@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'connection_saved' => 'ShipStationアカウントを保存しました。バックグラウンドで接続をテストしています。',
+    'connection_updated' => '接続設定を保存しました。',
+    'connection_removed' => 'ShipStationアカウントの接続を解除しました。Webhookを削除しています。Inventoros内の注文と出荷は保持されます。',
+    'test_queued' => '接続テストをキューに追加しました。',
+    'resumed' => '同期を再開しました。',
+    'sync_queued' => '同期をキューに追加しました。アクティビティで確認できます。',
+    'cannot_sync' => 'この接続はテストに成功し、一時停止が解除されるまで同期できません。',
+    'account_taken' => 'このShipStationアカウントは既に接続されています。',
+    'key_and_secret' => '変更するには、APIキーとAPIシークレットの両方を入力してください。',
+    'prefix_locked' => '注文のプッシュ後は注文キーのプレフィックスを変更できません。ShipStationはこのプレフィックスで注文を識別します。',
+    'order_not_found' => 'この番号の注文はありません。',
+    'push_queued' => '注文 :number をShipStation向けのキューに追加しました。',
+    'nothing_to_confirm' => '確定できる候補がありません。',
+    'mapping_confirmed' => 'マッピングを確定しました。',
+    'mapping_linked' => 'マッピングを保存しました。',
+    'mapping_taken' => 'その倉庫は、同じ種類の別のShipStationレコードに既にマッピングされています。',
+    'unknown_warehouse' => '倉庫をいずれか選択してください。',
+    'cannot_link' => '注文と出荷は同期時にリンクされます。',
+    'mapping_reset' => 'マッピングを解除しました。',
+    'cannot_reset' => '注文と出荷のマッピングは解除できません。',
+    'resync_queued' => '再同期をキューに追加しました。',
+    'cannot_resync' => 'プッシュ済みの注文と記録済みの出荷のみ再同期できます。',
+    'retry_queued' => '再試行をキューに追加しました。',
+    'dismissed' => '閉じました。',
+];

@@ -1,0 +1,239 @@
+{
+    "menu": {
+        "shipstation": "ShipStation"
+    },
+    "permissions": {
+        "view": {
+            "label": "عرض مزامنة ShipStation",
+            "description": "عرض اتصالات ShipStation وحالة المزامنة والمطابقات والسجل والأخطاء"
+        },
+        "manage": {
+            "label": "إدارة مزامنة ShipStation",
+            "description": "ربط حسابات ShipStation، وتغيير إعدادات المزامنة والمطابقات، ودفع الطلبات، وبدء عمليات المزامنة، وإعادة محاولة العمل الفاشل"
+        }
+    },
+    "nav": {
+        "overview": "الحسابات",
+        "mappings": "المطابقات",
+        "activity": "النشاط"
+    },
+    "overview": {
+        "title": "ShipStation",
+        "description": "أرسل الطلبات الجاهزة للشحن إلى ShipStation واستعد منه الشحنات وبيانات التتبع. كل شيء يعمل في الخلفية، لذلك لا ينتظر Inventoros أبدًا استجابة ShipStation.",
+        "empty": "لا يوجد حساب ShipStation متصل حتى الآن.",
+        "emptyReadOnly": "لا يوجد حساب ShipStation متصل حتى الآن. اطلب من شخص يمكنه إدارة ShipStation أن يربط حسابًا.",
+        "connect": "ربط حساب ShipStation",
+        "connectAnother": "ربط حساب آخر",
+        "setupHint": "في ShipStation، افتح Settings ثم Account ثم API Settings، وأنشئ مفتاح API وسر API. ألصق كليهما هنا. يُحفظان مشفرين ولا يُعرضان مرة أخرى.",
+        "stores": "عدد المتاجر النشطة: {count}",
+        "trigger": "يدفع الطلبات: {trigger}",
+        "unmapped": "عدد متاجر أو مستودعات ShipStation غير المطابَقة بعد: {count}.",
+        "mapNow": "طابقها الآن"
+    },
+    "form": {
+        "name": "الاسم",
+        "namePlaceholder": "الحساب الرئيسي",
+        "apiKey": "مفتاح API",
+        "apiKeyHint": "من ShipStation: Settings ثم Account ثم API Settings.",
+        "apiSecret": "سر API",
+        "apiSecretHint": "يظهر بجانب مفتاح API في ShipStation.",
+        "keepSecret": "اتركه فارغًا للاحتفاظ بالقيمة المحفوظة.",
+        "trigger": "متى يُرسل الطلب إلى ShipStation",
+        "triggers": {
+            "processing": "عند اعتماده ودخوله مرحلة المعالجة",
+            "approved": "فور اعتماده",
+            "manual": "فقط عندما يدفعه شخص ما"
+        },
+        "orders": "الطلبات",
+        "pushCancellations": "إلغاء طلب ShipStation عند إلغاء الطلب أو حذفه",
+        "pushShipped": "وضع علامة \"تم الشحن\" عليه في ShipStation عند شحنه من Inventoros",
+        "onlyMappedWarehouses": "إرسال الطلبات فقط من المستودعات المطابَقة مع مستودع في ShipStation",
+        "shipments": "الشحنات",
+        "importShipments": "تسجيل شحنات ShipStation وبيانات التتبع في Inventoros",
+        "notifyCustomer": "مراسلة العميل بالبريد الإلكتروني من Inventoros أيضًا (عادةً يتولى ShipStation ذلك)",
+        "shipmentsSince": "قراءة الشحنات المشحونة من هذا التاريخ فصاعدًا",
+        "orderKeyPrefix": "بادئة مفتاح الطلب",
+        "orderKeyPrefixHint": "اختياري. مطلوب فقط عندما تتشارك نسختان من Inventoros حساب ShipStation واحدًا. لا يمكن تغييره بعد إرسال الطلبات.",
+        "save": "حفظ",
+        "saveAndTest": "حفظ واختبار",
+        "cancel": "إلغاء"
+    },
+    "connection": {
+        "test": "اختبار الاتصال",
+        "edit": "الإعدادات",
+        "disconnect": "فصل الاتصال",
+        "confirmDisconnect": "هل تريد فصل {name}؟ ستتم إزالة الـ webhook الخاص به من ShipStation وحذف مطابقاته وسجله. ستبقى الطلبات والشحنات في Inventoros محفوظة.",
+        "resume": "استئناف المزامنة",
+        "pausedUntil": "تم إيقاف المزامنة مؤقتًا بعد فشل متكرر حتى {time}.",
+        "lastError": "آخر خطأ",
+        "webhookUrl": "عنوان Webhook",
+        "webhooksRegistered": "تم الاشتراك في SHIP_NOTIFY webhook",
+        "webhooksPending": "يتم الاشتراك في الـ webhook بعد نجاح اختبار الاتصال.",
+        "webhooksMissing": "لا يستطيع ShipStation الاتصال إلا بعنوان https عام، لذلك لم يتم الاشتراك في أي webhook. تستمر قراءة الشحنات كل 15 دقيقة.",
+        "credentials": "بيانات الاعتماد",
+        "credentialsSet": "تم حفظ مفتاح API والسر",
+        "credentialsMissing": "بيانات الاعتماد غير موجودة",
+        "sync": "المزامنة",
+        "initialSync": "تشغيل مزامنة كاملة",
+        "resync": "مزامنة {resource}",
+        "lastTested": "آخر اختبار {time}",
+        "pushOrder": "دفع طلب الآن",
+        "orderNumber": "رقم الطلب",
+        "push": "دفع",
+        "pushOrderHint": "يرسله بغض النظر عن إعداد الإرسال، بمجرد اعتماده."
+    },
+    "resources": {
+        "all": "كل شيء",
+        "stores": "المتاجر والمستودعات",
+        "orders": "الطلبات المفتوحة",
+        "shipments": "الشحنات"
+    },
+    "health": {
+        "lastSync": "آخر مزامنة",
+        "never": "أبدًا",
+        "pushed": "الطلبات المرسلة",
+        "pushedHint": "الطلبات في ShipStation",
+        "shipments": "الشحنات المسجلة",
+        "shipmentsHint": "من ShipStation",
+        "queue": "عمل في الانتظار",
+        "queueHint": "{inbox} webhook، {outbox} عملية دفع، {running} قيد التشغيل",
+        "errorRate": "معدل الأخطاء (24 ساعة)",
+        "errorRateHint": "{failed} من {total} عملية تشغيل",
+        "failed": "عناصر فاشلة",
+        "failedHint": "أعد المحاولة من قسم النشاط"
+    },
+    "states": {
+        "healthy": "سليم",
+        "degraded": "أخطاء حديثة",
+        "paused": "متوقف مؤقتًا",
+        "error": "خطأ",
+        "disconnected": "جارٍ فصل الاتصال",
+        "pending": "قيد الاختبار"
+    },
+    "triggers": {
+        "processing": "معتمد وقيد المعالجة",
+        "approved": "فور الاعتماد",
+        "manual": "يدويًا",
+        "schedule": "الجدولة",
+        "user": "شخص",
+        "webhook": "webhook",
+        "hook": "تغيير في الطلب",
+        "retry": "إعادة المحاولة"
+    },
+    "types": {
+        "initial": "مزامنة كاملة",
+        "incremental": "تزايدية",
+        "manual": "يدوية",
+        "push": "دفع",
+        "webhook": "Webhook"
+    },
+    "mappings": {
+        "title": "المطابقات",
+        "description": "أي سجل في ShipStation يمثل أي سجل في Inventoros: الطلبات المرسلة، والشحنات المسجلة، والمتاجر ومستودعات الشحن التي تستخدمها مستودعات Inventoros الخاصة بك.",
+        "account": "الحساب",
+        "orders": "الطلبات",
+        "shipments": "الشحنات",
+        "stores": "المتاجر",
+        "warehouses": "مستودعات الشحن",
+        "hints": {
+            "order": "الطلبات المرسلة إلى ShipStation. ادفع أحدها مرة أخرى لإرسال بنوده وعنوانه الحاليين.",
+            "shipment": "شحنات ShipStation المسجلة على طلبات Inventoros. تُسجَّل كل شحنة مرة واحدة فقط، مهما كرر ShipStation الإبلاغ عنها.",
+            "store": "تذهب طلبات المستودع إلى المتجر المطابَق معه، وتذهب كل الطلبات الأخرى إلى المتجر الافتراضي.",
+            "warehouse": "يشحن كل مستودع في Inventoros من مستودع ShipStation المطابَق معه."
+        },
+        "search": "البحث بالاسم أو الرقم أو المعرّف",
+        "all": "الكل",
+        "shipstation": "ShipStation",
+        "inventoros": "Inventoros",
+        "status": "الحالة",
+        "actions": "الإجراءات",
+        "confirm": "تأكيد",
+        "warehouse": "المستودع",
+        "defaultStore": "المتجر الافتراضي",
+        "ssDefault": "افتراضي ShipStation",
+        "orderKey": "المفتاح",
+        "ssOrder": "الطلب {id}",
+        "shipmentCount": "عدد الشحنات: {count}",
+        "shipmentNumber": "الشحنة رقم {id}",
+        "save": "حفظ",
+        "reset": "مسح",
+        "repush": "دفع مرة أخرى",
+        "refetch": "جلب مرة أخرى",
+        "none": "غير مرتبط",
+        "empty": {
+            "order": "لم يتم إرسال أي طلب بعد. تُرسل الطلبات عندما تصبح جاهزة للشحن.",
+            "shipment": "لم يتم تسجيل أي شحنة بعد.",
+            "store": "لا يوجد شيء هنا. زامن المتاجر والمستودعات من صفحة الحسابات.",
+            "warehouse": "لا يوجد شيء هنا. زامن المتاجر والمستودعات من صفحة الحسابات."
+        },
+        "noStore": "قم بربط حساب ShipStation أولًا.",
+        "previous": "السابق",
+        "next": "التالي",
+        "page": "الصفحة {page} من {pages}"
+    },
+    "statuses": {
+        "mapped": "مطابَق",
+        "suggested": "مقترَح",
+        "unmatched": "غير مطابَق",
+        "conflict": "تعارض",
+        "ignored": "متخطّى",
+        "pending": "غير مطابَق"
+    },
+    "ssStatus": {
+        "awaiting_payment": "بانتظار الدفع",
+        "awaiting_shipment": "بانتظار الشحن",
+        "pending_fulfillment": "بانتظار التجهيز",
+        "on_hold": "معلّق",
+        "shipped": "تم الشحن",
+        "cancelled": "ملغى"
+    },
+    "activity": {
+        "title": "نشاط المزامنة",
+        "description": "كل عملية دفع و webhook ومزامنة: ما الذي تغيّر وما الذي فشل.",
+        "runs": "سجل المزامنة",
+        "errors": "الأخطاء والتحذيرات",
+        "failed": "عناصر فاشلة",
+        "when": "الوقت",
+        "type": "النوع",
+        "resource": "العنصر",
+        "trigger": "بدأها",
+        "result": "النتيجة",
+        "counts": "الأعداد",
+        "countsValue": "تمت قراءة {processed}، وإنشاء {created}، وتحديث {updated}، وتخطي {skipped}، وفشل {failed}",
+        "message": "الرسالة",
+        "details": "التفاصيل",
+        "hideDetails": "إخفاء التفاصيل",
+        "kind": "العملية",
+        "reference": "يخص",
+        "error": "خطأ",
+        "attempts": "المحاولات",
+        "retry": "إعادة المحاولة",
+        "dismiss": "تجاهل",
+        "noRuns": "لا توجد عمليات مزامنة حتى الآن.",
+        "noErrors": "لا توجد أخطاء أو تحذيرات.",
+        "noFailed": "لا يوجد شيء في انتظار إعادة المحاولة.",
+        "runLog": "سجل هذا التشغيل"
+    },
+    "kinds": {
+        "push_order": "دفع طلب",
+        "push_orders": "دفع طلبات",
+        "import_shipments": "استيراد الشحنات",
+        "process_webhook": "Webhook",
+        "run_sync": "مزامنة",
+        "register_webhooks": "الاشتراك في webhook",
+        "disconnect": "فصل الاتصال",
+        "test_connection": "اختبار الاتصال"
+    },
+    "runStatus": {
+        "queued": "في قائمة الانتظار",
+        "running": "قيد التشغيل",
+        "succeeded": "نجح",
+        "partial": "فشل جزئيًا",
+        "failed": "فشل"
+    },
+    "levels": {
+        "info": "معلومة",
+        "warning": "تحذير",
+        "error": "خطأ"
+    }
+}

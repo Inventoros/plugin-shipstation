@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'connection_saved' => 'ShipStation 账户已保存。正在后台测试连接。',
+    'connection_updated' => '连接设置已保存。',
+    'connection_removed' => 'ShipStation 账户已断开连接。正在移除其 webhook；Inventoros 中的订单和发货记录将被保留。',
+    'test_queued' => '连接测试已加入队列。',
+    'resumed' => '同步已恢复。',
+    'sync_queued' => '同步已加入队列，请在“活动”中查看进度。',
+    'cannot_sync' => '此连接必须先通过测试且不处于暂停状态，才能进行同步。',
+    'account_taken' => '该 ShipStation 账户已经连接。',
+    'key_and_secret' => '如需更改，请同时输入 API 密钥和 API 密钥密文。',
+    'prefix_locked' => '订单推送后无法更改订单键前缀：ShipStation 依靠它查找这些订单。',
+    'order_not_found' => '没有使用此编号的订单。',
+    'push_queued' => '订单 :number 已加入发送到 ShipStation 的队列。',
+    'nothing_to_confirm' => '没有可确认的建议。',
+    'mapping_confirmed' => '映射已确认。',
+    'mapping_linked' => '映射已保存。',
+    'mapping_taken' => '该仓库已映射到另一条同类 ShipStation 记录。',
+    'unknown_warehouse' => '请选择您的其中一个仓库。',
+    'cannot_link' => '订单和发货记录会在同步时自动关联。',
+    'mapping_reset' => '映射已清除。',
+    'cannot_reset' => '订单和发货映射无法清除。',
+    'resync_queued' => '重新同步已加入队列。',
+    'cannot_resync' => '只有已推送的订单和已记录的发货才能重新同步。',
+    'retry_queued' => '重试已加入队列。',
+    'dismissed' => '已忽略。',
+];
