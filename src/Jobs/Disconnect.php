@@ -56,14 +56,14 @@ class Disconnect extends IntegrationJob
             // Credentials revoked or webhook gone: nothing more to remove.
         }
 
-        self::delete($connection);
+        self::removeConnection($connection);
     }
 
     /**
      * Delete by query: the kit updates the job's connection instance after
      * perform(), and a save() on a deleted model would insert it again.
      */
-    private static function delete(Connection $connection): void
+    private static function removeConnection(Connection $connection): void
     {
         Connection::query()->whereKey($connection->id)->delete();
     }
@@ -103,6 +103,6 @@ class Disconnect extends IntegrationJob
     {
         // Out of retries: the user asked to disconnect, so the connection
         // goes regardless.
-        self::delete($connection);
+        self::removeConnection($connection);
     }
 }

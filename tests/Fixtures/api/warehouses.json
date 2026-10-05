@@ -1,0 +1,44 @@
+[
+    {
+        "warehouseId": 2001,
+        "warehouseName": "Main warehouse",
+        "originAddress": {
+            "name": "Acme Supply",
+            "company": "Acme Supply",
+            "street1": "100 Harbour St",
+            "street2": "",
+            "street3": null,
+            "city": "Toronto",
+            "state": "ON",
+            "postalCode": "M5J 2N8",
+            "country": "CA",
+            "phone": "4165550100",
+            "residential": false,
+            "addressVerified": null
+        },
+        "returnAddress": null,
+        "createDate": "2026-01-14T10:12:11.743",
+        "isDefault": true
+    },
+    {
+        "warehouseId": 2002,
+        "warehouseName": "Annex",
+        "originAddress": {
+            "name": "Acme Supply Annex",
+            "company": "Acme Supply",
+            "street1": "8 Industrial Rd",
+            "street2": "",
+            "street3": null,
+            "city": "Mississauga",
+            "state": "ON",
+            "postalCode": "L5T 1A1",
+            "country": "CA",
+            "phone": "9055550111",
+            "residential": false,
+            "addressVerified": null
+        },
+        "returnAddress": null,
+        "createDate": "2026-03-03T09:30:00.000",
+        "isDefault": false
+    }
+]

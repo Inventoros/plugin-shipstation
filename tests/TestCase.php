@@ -12,9 +12,14 @@ use App\Services\PluginService;
 use App\Support\PluginPageRoutes;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
+use Inventoros\Plugins\ShipStation\ShipStation\ClientFactory;
 use Inventoros\Plugins\ShipStation\ShipStationPlugin;
+use Inventoros\Plugins\ShipStation\Support\Listeners;
 use Inventoros\Plugins\ShipStation\Support\Migrations;
+use Inventoros\Plugins\ShipStation\Tests\Fakes\FakeClientFactory;
+use Inventoros\Plugins\ShipStation\Tests\Fakes\FakeShipStationClient;
 use Tests\TestCase as InventorosTestCase;
 
 /**
@@ -38,6 +43,10 @@ abstract class TestCase extends InventorosTestCase
 
     protected User $member;
 
+    protected FakeShipStationClient $shipstation;
+
+    protected FakeClientFactory $clients;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -45,6 +54,14 @@ abstract class TestCase extends InventorosTestCase
         SystemSetting::set('installed', true, 'boolean');
 
         $this->activatePlugin();
+
+        // No test may reach ShipStation: every account is a fake built from
+        // the recorded responses in tests/Fixtures.
+        Http::preventStrayRequests();
+        $this->shipstation = new FakeShipStationClient;
+        $this->clients = new FakeClientFactory($this->shipstation);
+        $this->app->instance(ClientFactory::class, $this->clients);
+        Listeners::flush();
 
         $this->organization = $this->makeOrganization('Acme');
         $this->admin = $this->makeUser($this->organization, 'admin');

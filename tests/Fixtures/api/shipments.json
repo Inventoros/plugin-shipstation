@@ -1,0 +1,110 @@
+{
+    "shipments": [
+        {
+            "shipmentId": 50001,
+            "orderId": 94113592,
+            "orderKey": "{{order_key}}",
+            "userId": "1c72fd4f-35a0-4f38-a4a1-6d22c1f7a4b7",
+            "customerEmail": "jane@example.com",
+            "orderNumber": "{{order_number}}",
+            "createDate": "2026-10-02T09:15:42.1270000",
+            "shipDate": "2026-10-02",
+            "shipmentCost": 7.95,
+            "insuranceCost": 0.0,
+            "trackingNumber": "9400111899223197428490",
+            "isReturnLabel": false,
+            "batchNumber": "100301",
+            "carrierCode": "stamps_com",
+            "serviceCode": "usps_priority_mail",
+            "packageCode": "package",
+            "confirmation": "delivery",
+            "warehouseId": 2001,
+            "voided": false,
+            "voidDate": null,
+            "marketplaceNotified": true,
+            "notifyErrorMessage": null,
+            "shipTo": {
+                "name": "Jane Doe",
+                "company": null,
+                "street1": "55 King St W",
+                "street2": "",
+                "street3": null,
+                "city": "Toronto",
+                "state": "ON",
+                "postalCode": "M5K 1A2",
+                "country": "CA",
+                "phone": null,
+                "residential": true,
+                "addressVerified": null
+            },
+            "weight": {
+                "value": 24.0,
+                "units": "ounces",
+                "WeightUnits": 1
+            },
+            "dimensions": {
+                "units": "inches",
+                "length": 12.0,
+                "width": 9.0,
+                "height": 4.0
+            },
+            "insuranceOptions": {
+                "provider": null,
+                "insureShipment": false,
+                "insuredValue": 0.0
+            },
+            "advancedOptions": {
+                "storeId": 12345,
+                "billToParty": null,
+                "customField1": "Inventoros {{order_number}}"
+            },
+            "shipmentItems": [
+                {
+                    "orderItemId": 128123091,
+                    "lineItemKey": "{{line_1}}",
+                    "sku": "BOLT-1",
+                    "name": "Hex bolt",
+                    "imageUrl": null,
+                    "weight": null,
+                    "quantity": 2,
+                    "unitPrice": 4.0,
+                    "taxAmount": null,
+                    "shippingAmount": null,
+                    "warehouseLocation": null,
+                    "options": [],
+                    "productId": null,
+                    "fulfillmentSku": null,
+                    "adjustment": false,
+                    "upc": null,
+                    "createDate": null,
+                    "modifyDate": null
+                },
+                {
+                    "orderItemId": 128123092,
+                    "lineItemKey": "{{line_2}}",
+                    "sku": "WIDGET-1",
+                    "name": "Widget",
+                    "imageUrl": null,
+                    "weight": null,
+                    "quantity": 3,
+                    "unitPrice": 12.5,
+                    "taxAmount": null,
+                    "shippingAmount": null,
+                    "warehouseLocation": null,
+                    "options": [],
+                    "productId": null,
+                    "fulfillmentSku": null,
+                    "adjustment": false,
+                    "upc": null,
+                    "createDate": null,
+                    "modifyDate": null
+                }
+            ],
+            "labelData": null,
+            "formData": null
+        }
+    ],
+    "total": 1,
+    "page": 1,
+    "pages": 1
+}

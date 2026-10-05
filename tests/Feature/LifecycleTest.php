@@ -4,18 +4,24 @@ declare(strict_types=1);
 
 namespace Inventoros\Plugins\ShipStation\Tests\Feature;
 
+use App\Models\Inventory\StockAdjustment;
+use App\Models\Order\Order;
 use App\Models\Plugin;
 use App\Models\Role;
+use App\Models\Shipping\Shipment;
 use App\Services\PluginService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Inventoros\Plugins\ShipStation\Kit\Models\Connection;
 use Inventoros\Plugins\ShipStation\Support\Migrations;
 use Inventoros\Plugins\ShipStation\Support\Permissions;
+use Inventoros\Plugins\ShipStation\Tests\Concerns\ShipStationWorld;
 use Inventoros\Plugins\ShipStation\Tests\TestCase;
 
 final class LifecycleTest extends TestCase
 {
+    use ShipStationWorld;
+
     private const TABLES = [
         'plg_shipstation_connections',
         'plg_shipstation_sync_runs',
@@ -81,6 +87,39 @@ final class LifecycleTest extends TestCase
         $this->assertSame($coreMigrations, DB::table('migrations')->count());
         $this->assertSame(['view_products'], $role->fresh()->permissions);
         $this->assertTrue(Schema::hasTable('orders'));
+    }
+
+    public function test_uninstall_removes_the_shipstation_webhooks_and_keeps_orders_shipments_and_stock(): void
+    {
+        $this->setUpWorld();
+        $this->mapStores();
+        $this->account->update(['remote' => ['webhooks' => [['id' => '76543', 'event' => 'SHIP_NOTIFY']]]]);
+        $order = $this->order();
+        $this->shipstation->shipments = [$this->shipmentOf($order)];
+        $this->shipNotify()->assertOk();
+        $ledger = StockAdjustment::query()->count();
+        $stock = $this->bolt->fresh()->stock;
+
+        $this->runUninstallHook();
+
+        $this->assertSame(['76543'], $this->shipstation->unsubscribed);
+        $this->assertFalse(Schema::hasTable('plg_shipstation_connections'));
+        $this->assertNotNull(Order::withoutGlobalScopes()->find($order->id), 'orders are core records and stay');
+        $this->assertSame(1, Shipment::withoutGlobalScopes()->where('order_id', $order->id)->count(), 'so are the shipments it recorded');
+        $this->assertSame('shipped', Order::withoutGlobalScopes()->find($order->id)->status->value);
+        $this->assertSame($stock, $this->bolt->fresh()->stock);
+        $this->assertSame($ledger, StockAdjustment::query()->count());
+    }
+
+    public function test_uninstall_goes_ahead_when_shipstation_cannot_be_reached(): void
+    {
+        $this->setUpWorld();
+        $this->account->update(['remote' => ['webhooks' => [['id' => '76543', 'event' => 'SHIP_NOTIFY']]]]);
+        $this->shipstation->failNext('unsubscribe', new \Inventoros\Plugins\ShipStation\Kit\Exceptions\TransientError('ShipStation had a server error (HTTP 503).'));
+
+        $this->runUninstallHook();
+
+        $this->assertFalse(Schema::hasTable('plg_shipstation_connections'));
     }
 
     public function test_uninstall_is_safe_to_run_twice(): void

@@ -1,0 +1,40 @@
+{
+    "orderId": 94113592,
+    "orderNumber": "ORD-0001",
+    "orderKey": "1",
+    "orderDate": "2026-10-01T09:00:00.0000000",
+    "createDate": "2026-10-01T09:00:03.1830000",
+    "modifyDate": "2026-10-01T09:00:03.1830000",
+    "paymentDate": null,
+    "shipByDate": null,
+    "orderStatus": "awaiting_shipment",
+    "customerId": 38290137,
+    "customerUsername": "jane@example.com",
+    "customerEmail": "jane@example.com",
+    "billTo": {
+        "name": "Jane Doe"
+    },
+    "shipTo": {
+        "name": "Jane Doe",
+        "company": null,
+        "street1": "55 King St W",
+        "street2": null,
+        "city": "Toronto",
+        "state": "ON",
+        "postalCode": "M5K 1A2",
+        "country": "CA",
+        "phone": null,
+        "residential": true,
+        "addressVerified": "Address validated successfully"
+    },
+    "items": [],
+    "orderTotal": 8.0,
+    "amountPaid": 0.0,
+    "taxAmount": 0.0,
+    "shippingAmount": 0.0,
+    "advancedOptions": {
+        "warehouseId": 2001,
+        "storeId": 12345,
+        "source": "Inventoros"
+    }
+}

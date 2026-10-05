@@ -1,0 +1,4 @@
+{
+    "resource_url": "https://ssapi.shipstation.com/shipments?batchId=12345678&includeShipmentItems=False",
+    "resource_type": "SHIP_NOTIFY"
+}

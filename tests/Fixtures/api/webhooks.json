@@ -1,0 +1,20 @@
+{
+    "webhooks": [
+        {
+            "IsLabelAPIHook": false,
+            "WebHookID": 76543,
+            "SellerID": 381234,
+            "StoreID": null,
+            "HookType": "SHIP_NOTIFY",
+            "MessageFormat": "Json",
+            "Url": "https://inventory.example.com/webhooks/plugins/shipstation/1/TOKEN",
+            "Name": "Inventoros Main account",
+            "BulkCopyBatchID": null,
+            "BulkCopyRecordID": null,
+            "Active": true,
+            "WebhookLogs": [],
+            "Seller": null,
+            "Store": null
+        }
+    ]
+}
