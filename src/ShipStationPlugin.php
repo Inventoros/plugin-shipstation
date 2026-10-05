@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Inventoros\Plugins\ShipStation;
 
+use Inventoros\Plugins\ShipStation\Kit\Connections\ConnectionTester;
+use Inventoros\Plugins\ShipStation\ShipStation\ShipStationConnectionTester;
 use Inventoros\Plugins\ShipStation\Support\Permissions;
 
 /**
@@ -39,8 +41,14 @@ final class ShipStationPlugin
 
     public function register(): void
     {
+        $this->registerServices();
         $this->registerTranslations();
         $this->registerPermissions();
+    }
+
+    private function registerServices(): void
+    {
+        app()->bindIf(ConnectionTester::class, ShipStationConnectionTester::class);
     }
 
     /**
