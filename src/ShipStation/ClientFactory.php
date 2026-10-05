@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Inventoros\Plugins\ShipStation\ShipStation;
 
 use Inventoros\Plugins\ShipStation\Kit\Exceptions\PermanentError;
+use Inventoros\Plugins\ShipStation\Kit\Kit;
 use Inventoros\Plugins\ShipStation\Kit\Models\Connection;
 use Inventoros\Plugins\ShipStation\Kit\Support\CostBudget;
 
@@ -31,6 +32,8 @@ class ClientFactory
             $secret,
             self::budget($connection),
             $timeout,
+            HttpShipStationClient::BASE_URL,
+            self::windowKey($connection),
         );
     }
 
@@ -40,5 +43,22 @@ class ClientFactory
     public static function budget(Connection $connection): CostBudget
     {
         return CostBudget::for($connection->id, HttpShipStationClient::LIMIT, HttpShipStationClient::RATE);
+    }
+
+    /**
+     * Where a spent rate-limit window is remembered until it resets.
+     */
+    public static function windowKey(Connection $connection): string
+    {
+        return Kit::key('window', $connection->id);
+    }
+
+    /**
+     * Forget the connection's rate-limit state (tests, a new API key).
+     */
+    public static function resetLimits(Connection $connection): void
+    {
+        self::budget($connection)->reset();
+        \Illuminate\Support\Facades\Cache::forget(self::windowKey($connection));
     }
 }

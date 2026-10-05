@@ -7,6 +7,7 @@ namespace Inventoros\Plugins\ShipStation\ShipStation;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\Response;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Inventoros\Plugins\ShipStation\Kit\Exceptions\PermanentError;
 use Inventoros\Plugins\ShipStation\Kit\Exceptions\RateLimited;
@@ -24,6 +25,8 @@ use Inventoros\Plugins\ShipStation\Kit\Support\RetryAfter;
  * corrects it: when Remaining reaches 0 the budget waits out Reset, so the
  * job is re-queued instead of collecting a 429. A 429 throws RateLimited
  * with the Reset (or Retry-After) wait, without using up a retry attempt.
+ * The window is fixed (not leaky), so a spent window is remembered until
+ * it resets and every request before then waits without being sent.
  *
  * Errors become kit exceptions: 401/403 PermanentError(authentication), 400
  * and 404 PermanentError with ShipStation's message, 5xx and network
@@ -44,6 +47,7 @@ final class HttpShipStationClient implements ShipStationClient
         private readonly CostBudget $budget,
         private readonly int $timeout = 30,
         private readonly string $baseUrl = self::BASE_URL,
+        private readonly ?string $windowKey = null,
     ) {}
 
     public function stores(): array
@@ -173,6 +177,7 @@ final class HttpShipStationClient implements ShipStationClient
      */
     private function send(string $method, string $path, array $data = [], bool $allowMissing = false): ?Response
     {
+        $this->waitForWindow();
         $this->budget->reserve(1);
 
         $url = rtrim($this->baseUrl, '/').'/'.ltrim($path, '/');
@@ -221,13 +226,36 @@ final class HttpShipStationClient implements ShipStationClient
         $reset = is_numeric($reset) ? max(1, (int) $reset) : 60;
 
         if ((float) $remaining <= 0) {
-            // The window is spent: the next request may go once it resets.
-            $this->budget->observe(0, $limit, 1 / $reset);
+            // The window is spent: nothing more until it resets, and then
+            // the whole next window is available.
+            $this->closeWindow($reset);
+            $this->budget->observe($limit, $limit, $limit / 60);
 
             return;
         }
 
         $this->budget->observe((float) $remaining, $limit, $limit / 60);
+    }
+
+    /**
+     * ShipStation's window is fixed, not leaky: once it is spent, no request
+     * succeeds until X-Rate-Limit-Reset seconds have passed, however long
+     * that is. Remembered per connection, in the cache all workers share.
+     */
+    private function closeWindow(int $seconds): void
+    {
+        if ($this->windowKey !== null) {
+            Cache::put($this->windowKey, now()->addSeconds($seconds)->getTimestamp(), now()->addSeconds($seconds + 5));
+        }
+    }
+
+    private function waitForWindow(): void
+    {
+        $until = $this->windowKey === null ? null : Cache::get($this->windowKey);
+
+        if (is_int($until) && $until > now()->getTimestamp()) {
+            throw new RateLimited('ShipStation rate limit reached (40 requests per minute); waiting for the window to reset.', $until - now()->getTimestamp());
+        }
     }
 
     private function checkStatus(Response $response): void
@@ -238,6 +266,8 @@ final class HttpShipStationClient implements ShipStationClient
         if ($status === 429) {
             $wait = $response->header('X-Rate-Limit-Reset');
             $wait = is_numeric($wait) ? max(1, (int) $wait) : RetryAfter::seconds($response->header('Retry-After'), 60);
+
+            $this->closeWindow($wait);
 
             throw new RateLimited('ShipStation rate limit reached (40 requests per minute); waiting for the window to reset.', $wait);
         }
