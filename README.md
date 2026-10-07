@@ -92,6 +92,7 @@ Admins hold both. On Inventoros versions without plugin permissions they fall ba
 ## Compatibility
 
 - Inventoros 2.0.0 or newer with the plugin SDK of Inventoros#250, #251 and #254 (plugin permissions, shared UI components and translations, `order_*` domain hooks from every surface, `register_webhook_event`, `register_mcp_tool`, translated menu labels). Plugin permissions, webhook events and the MCP tool are feature-detected and skipped on cores without them.
+- On cores with organization memberships (Inventoros#257) members from other organizations are included as the user a connection acts as; older cores use the home organization only.
 - Uses core shipments (`ShipmentService`): imported shipments use core's manual carrier with the ShipStation carrier's name, so core's EasyPost setup is untouched.
 - PHP 8.4+. ShipStation API v1 (`https://ssapi.shipstation.com`, Basic authentication).
 - Tested against Inventoros `main` on SQLite, PostgreSQL and MySQL.
