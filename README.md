@@ -102,7 +102,7 @@ Admins hold both. On Inventoros versions without plugin permissions they fall ba
   - ShipStation reports no delivery events through API v1, so recorded shipments stay **shipped**; mark them delivered in Inventoros if you track delivery.
   - A label voided in ShipStation after its shipment was recorded is flagged in the log, not reversed automatically.
   - Orders cancelled or put on hold inside ShipStation are not mirrored back to Inventoros.
-  - Core has no stock reservations (SDK gap G4); none are needed here, since stock leaves when the order is created.
+  - Core has no stock reservations; none are needed here, since stock leaves when the order is created.
 
 ## Develop and test
 
