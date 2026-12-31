@@ -4,6 +4,10 @@ All notable changes to this plugin are documented here. The format follows [Keep
 
 ## [Unreleased]
 
+### Fixed
+
+- Shipment dimensions labelled cm, centimeter or centimetres now convert to inches.
+
 ## [1.0.1] - 2026-10-07
 
 ### Fixed

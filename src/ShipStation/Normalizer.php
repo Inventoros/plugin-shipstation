@@ -159,7 +159,10 @@ final class Normalizer
             return null;
         }
 
-        $inches = strtolower((string) $units) === 'centimeters' ? (float) $value / 2.54 : (float) $value;
+        $inches = match (strtolower(trim((string) $units))) {
+            'cm', 'centimeter', 'centimeters', 'centimetre', 'centimetres' => (float) $value / 2.54,
+            default => (float) $value,
+        };
 
         return number_format($inches, 2, '.', '');
     }
