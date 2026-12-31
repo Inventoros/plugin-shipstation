@@ -68,6 +68,13 @@ final class OrderPushTest extends TestCase
         $this->assertSame('awaiting_shipment', $mapping->meta('ss_status'));
     }
 
+    public function test_the_uk_country_alias_is_sent_as_gb(): void
+    {
+        $this->customer->update(['shipping_country' => 'UK']);
+        $order = $this->order();
+        $this->assertSame('GB', $this->shipstation->orders[(string) $order->id]['payload']['shipTo']['country']);
+    }
+
     public function test_variant_weights_are_converted_to_ounces(): void
     {
         $order = $this->order([[$this->tee, 2, $this->teeS]]);

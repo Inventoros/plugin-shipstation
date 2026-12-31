@@ -162,7 +162,7 @@ final class OrderPayload
             return null;
         }
 
-        if (preg_match('/^[a-z]{2}$/', $value) === 1) {
+        if ($value !== 'uk' && preg_match('/^[a-z]{2}$/', $value) === 1) {
             return strtoupper($value);
         }
 
