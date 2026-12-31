@@ -22,6 +22,7 @@ use Inventoros\Plugins\ShipStation\Kit\Models\SyncLog;
 use Inventoros\Plugins\ShipStation\Kit\Models\SyncRun;
 use Inventoros\Plugins\ShipStation\Kit\Sync\SyncRecorder;
 use Inventoros\Plugins\ShipStation\ShipStation\Carriers;
+use Inventoros\Plugins\ShipStation\ShipStation\Normalizer;
 use Inventoros\Plugins\ShipStation\ShipStation\SyncPolicy;
 use Inventoros\Plugins\ShipStation\Support\Core;
 use Inventoros\Plugins\ShipStation\Support\Events;
@@ -258,7 +259,11 @@ final class ShipmentImporter
         // the same day, else noon on that day.
         $day = Carbon::parse($shipment['ship_date'], 'UTC');
 
-        return $created !== null && $created->toDateString() === $day->toDateString() ? $created : $day->setTime(12, 0);
+        // ShipStation reports the calendar day in Pacific time. A label
+        // created late in the evening is already on the next UTC day.
+        return $created !== null && $created->copy()->setTimezone(Normalizer::TIMEZONE)->toDateString() === $day->toDateString()
+            ? $created
+            : $day->setTime(12, 0);
     }
 
     /**
