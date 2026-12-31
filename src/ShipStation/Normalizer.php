@@ -143,10 +143,10 @@ final class Normalizer
             return null;
         }
 
-        $ounces = match (strtolower((string) $units)) {
+        $ounces = match (strtolower(trim((string) $units))) {
             'pounds', 'pound', 'lb', 'lbs' => (float) $value * 16,
             'grams', 'gram', 'g' => (float) $value / 28.349523125,
-            'kilograms', 'kg' => (float) $value * 35.27396195,
+            'kilograms', 'kilogram', 'kg' => (float) $value * 35.27396195,
             default => (float) $value,
         };
 

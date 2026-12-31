@@ -75,6 +75,15 @@ final class OrderPushTest extends TestCase
         $this->assertSame('GB', $this->shipstation->orders[(string) $order->id]['payload']['shipTo']['country']);
     }
 
+    public function test_product_metadata_accepts_singular_weight_units(): void
+    {
+        $this->widget->update(['metadata' => ['weight' => 0.5, 'weight_unit' => ' Pound ']]);
+        $order = $this->order([[$this->widget, 2]]);
+        $payload = $this->shipstation->orders[(string) $order->id]['payload'];
+        $this->assertSame(8.0, $payload['items'][0]['weight']['value']);
+        $this->assertSame(16.0, $payload['weight']['value']);
+    }
+
     public function test_variant_weights_are_converted_to_ounces(): void
     {
         $order = $this->order([[$this->tee, 2, $this->teeS]]);

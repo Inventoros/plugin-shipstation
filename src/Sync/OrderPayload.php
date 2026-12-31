@@ -189,25 +189,16 @@ final class OrderPayload
     private function unitOunces(?ProductVariant $variant, ?Product $product): ?float
     {
         if ($variant !== null && is_numeric($variant->weight) && (float) $variant->weight > 0) {
-            return (float) Normalizer::ounces($variant->weight, $this->unit((string) ($variant->weight_unit ?? 'kg')));
+            return (float) Normalizer::ounces($variant->weight, $variant->weight_unit ?? 'kg');
         }
 
         $metadata = is_array($product?->metadata) ? $product->metadata : [];
 
         if (is_numeric($metadata['weight'] ?? null) && (float) $metadata['weight'] > 0) {
-            return (float) Normalizer::ounces($metadata['weight'], $this->unit((string) ($metadata['weight_unit'] ?? 'kg')));
+            return (float) Normalizer::ounces($metadata['weight'], $metadata['weight_unit'] ?? 'kg');
         }
 
         return null;
     }
 
-    private function unit(string $unit): string
-    {
-        return match (strtolower($unit)) {
-            'kg', 'kilograms' => 'kilograms',
-            'g', 'grams' => 'grams',
-            'lb', 'lbs', 'pounds' => 'pounds',
-            default => 'ounces',
-        };
-    }
 }

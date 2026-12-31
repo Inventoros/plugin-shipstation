@@ -6,6 +6,8 @@ All notable changes to this plugin are documented here. The format follows [Keep
 
 ### Fixed
 
+- Weights supplied as pound, gram or kilogram in product metadata now use the same conversion as shipment imports.
+
 - Malformed Retry-After headers now use the configured delay instead of being interpreted as relative dates or scientific notation.
 
 - UK addresses now use the GB country code when orders are sent to ShipStation.
