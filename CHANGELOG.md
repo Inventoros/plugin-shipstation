@@ -4,6 +4,18 @@ All notable changes to this plugin are documented here. The format follows [Keep
 
 ## [Unreleased]
 
+### Fixed
+
+- Labels created after midnight UTC on the same Pacific shipping day retain their actual creation time.
+
+- Weights supplied as pound, gram or kilogram in product metadata now use the same conversion as shipment imports.
+
+- Malformed Retry-After headers now use the configured delay instead of being interpreted as relative dates or scientific notation.
+
+- UK addresses now use the GB country code when orders are sent to ShipStation.
+
+- Shipment dimensions labelled cm, centimeter or centimetres now convert to inches.
+
 ## [1.0.1] - 2026-10-07
 
 ### Fixed

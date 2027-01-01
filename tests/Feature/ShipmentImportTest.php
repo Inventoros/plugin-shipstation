@@ -44,6 +44,17 @@ final class ShipmentImportTest extends TestCase
         $this->order = $this->order();
     }
 
+    public function test_a_late_pacific_label_keeps_its_timestamp_when_utc_has_rolled_over(): void
+    {
+        $this->shipstation->shipments = [$this->shipmentOf($this->order, overrides: [
+            'createDate' => '2026-10-02T21:15:42.0000000', 'shipDate' => '2026-10-02',
+        ])];
+        $this->shipNotify()->assertOk();
+        $shipment = Shipment::withoutGlobalScopes()->where('order_id', $this->order->id)->sole();
+
+        $this->assertSame('2026-10-03 04:15:42', $shipment->shipped_at->utc()->format('Y-m-d H:i:s'));
+    }
+
     public function test_a_ship_notify_webhook_records_the_shipment_and_ships_the_order(): void
     {
         $this->shipstation->shipments = [$this->shipmentOf($this->order)];
